@@ -7,6 +7,14 @@ SimpleX Chat release history unchanged below.
 
 # 白い熊 SimpleX — fork releases
 
+## 白い熊 SimpleX 7.1.5+003 — 2026-11-29
+
+Built on upstream **v7.1.5**.
+
+**Fixes & behavior**
+- **The app starts again.** 7.1.5+002 crashed at launch, on a black screen: SimpleX parses its theme files while its preferences are still being set up, the new colour roles asked for those preferences at that moment, and the set-up called itself until the app died. A role now answers with its default until the preferences exist.
+- Nothing else changed against 7.1.5+002, whose notes below describe the black-yellow look, the rebuilt UI page, “App language” and the complete Japanese translation. **Use this build instead of 7.1.5+002.**
+
 ## 白い熊 SimpleX 7.1.5+002 — 2026-11-29
 
 Built on upstream **v7.1.5** (from v7.1.0-beta.9: the 7.1 final and its five point releases, among them the core loading on Android 8 and the security-audit note in “What's new”). The intermediate builds 7.1.4+001 and 7.1.5+001 were never released.
