@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chatlist
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -19,7 +20,7 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.call.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.delay
 import kotlinx.datetime.Clock
 
@@ -63,9 +64,9 @@ actual fun ActiveCallInteractiveArea(call: Call) {
       contentAlignment = Alignment.Center
     ) {
       if (call.hasVideo) {
-        Icon(painterResource(MR.images.ic_videocam_filled), null, Modifier.size(27.dp).offset(x = 2.5.dp, y = 2.dp), tint = Color.White)
+        Icon(painterResource(MR.images.ic_videocam_filled), null, Modifier.size(27.dp).offset(x = 2.5.dp, y = 2.dp), tint = SkOnMedia)
       } else {
-        Icon(painterResource(MR.images.ic_call_filled), null, Modifier.size(27.dp).offset(x = -0.5.dp, y = 2.dp), tint = Color.White)
+        Icon(painterResource(MR.images.ic_call_filled), null, Modifier.size(27.dp).offset(x = -0.5.dp, y = 2.dp), tint = SkOnMedia)
       }
     }
   }
@@ -96,7 +97,7 @@ private fun GreenLine(statusBarHeight: Dp, call: Call) {
 
 @Composable
 private fun ContactName(name: String) {
-  Text(name, Modifier.width(windowWidth() * 0.35f), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  Text(name, Modifier.width(windowWidth() * 0.35f), color = SkOnMedia, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
@@ -113,6 +114,6 @@ private fun CallDuration(call: Call) {
     val text = time.value
     val sp40Or50 = with(LocalDensity.current) { if (text.length >= 6) 60.sp.toDp() else 42.sp.toDp() }
     val offset = with(LocalDensity.current) { 7.sp.toDp() }
-    Text(text, Modifier.offset(x = offset).widthIn(min = sp40Or50), color = Color.White)
+    Text(text, Modifier.offset(x = offset).widthIn(min = sp40Or50), color = SkOnMedia)
   }
 }

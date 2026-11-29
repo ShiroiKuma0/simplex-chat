@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -20,7 +21,7 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.views.helpers.detectCursorMove
 import chat.simplex.common.views.helpers.getBitmapFromByteArray
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.jetbrains.compose.videoplayer.SkiaBitmapVideoSurface

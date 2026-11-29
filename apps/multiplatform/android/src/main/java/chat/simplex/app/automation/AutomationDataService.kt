@@ -17,6 +17,7 @@ import chat.simplex.common.platform.TAG
 import chat.simplex.common.platform.chatModel
 import chat.simplex.common.platform.tmpDir
 import chat.simplex.common.views.usersettings.*
+import chat.simplex.res.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -264,11 +265,11 @@ class AutomationDataService: Service() {
     val manager = getSystemService(NotificationManager::class.java)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       manager?.createNotificationChannel(
-        NotificationChannel(CHANNEL, "自動化データ", NotificationManager.IMPORTANCE_LOW),
+        NotificationChannel(CHANNEL, chat.simplex.common.views.helpers.generalGetString(chat.simplex.res.MR.strings.sk_auto_ntf_channel), NotificationManager.IMPORTANCE_LOW),
       )
     }
     return Notification.Builder(this, CHANNEL)
-      .setContentTitle(if (importing) "データを戻しています" else "データを書き出しています")
+      .setContentTitle(if (importing) chat.simplex.common.views.helpers.generalGetString(chat.simplex.res.MR.strings.sk_auto_ntf_importing) else chat.simplex.common.views.helpers.generalGetString(chat.simplex.res.MR.strings.sk_auto_ntf_exporting))
       .setSmallIcon(R.drawable.ntf_service_icon)
       .setOngoing(true)
       .build()

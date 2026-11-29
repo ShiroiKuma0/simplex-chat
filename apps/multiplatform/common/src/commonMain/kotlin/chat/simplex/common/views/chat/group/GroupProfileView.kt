@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.group
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.foundation.*
@@ -24,7 +25,7 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.onboarding.ReadableText
 import chat.simplex.common.views.usersettings.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.*
 import java.net.URI
 
@@ -87,7 +88,7 @@ fun GroupProfileLayout(
     }
   }
     ModalBottomSheetLayout(
-      scrimColor = Color.Black.copy(alpha = 0.12F),
+      scrimColor = SkScrim.copy(alpha = 0.12F),
       modifier = Modifier.imePadding(),
       sheetContent = {
         GetImageBottomSheet(

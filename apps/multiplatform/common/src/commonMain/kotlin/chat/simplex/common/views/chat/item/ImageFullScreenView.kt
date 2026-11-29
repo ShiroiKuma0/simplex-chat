@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.theme.SkScrim
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -78,7 +79,7 @@ fun ImageFullScreenView(imageProvider: () -> ImageGalleryProvider, close: () -> 
     Column(
       Modifier
         .fillMaxSize()
-        .background(Color.Black)
+        .background(SkScrim)
         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = goBack)
     ) {
       var settledCurrentPage by remember { mutableStateOf(pagerState.currentPage) }

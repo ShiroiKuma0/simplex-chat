@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.sk.Icon
 import SectionItemView
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -20,7 +21,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
@@ -70,7 +71,7 @@ fun CIFileView(
             .padding(top = topPadding * sizeMultiplier)
             .height(20.sp.toDp() * sizeMultiplier)
             .width(32.sp.toDp() * sizeMultiplier),
-          tint = Color.White
+          tint = SkOnMedia
         )
       }
     }

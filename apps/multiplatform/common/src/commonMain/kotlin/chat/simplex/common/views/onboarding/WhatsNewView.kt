@@ -1,5 +1,6 @@
 package chat.simplex.common.views.onboarding
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -27,7 +28,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalUriHandler
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -1300,7 +1301,7 @@ private fun Modifier.fullScreenOnClick(image: ImageResource): Modifier {
       Box(
         Modifier
           .fillMaxSize()
-          .background(Color.Black)
+          .background(SkScrim)
           .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = close),
         contentAlignment = Alignment.Center
       ) {

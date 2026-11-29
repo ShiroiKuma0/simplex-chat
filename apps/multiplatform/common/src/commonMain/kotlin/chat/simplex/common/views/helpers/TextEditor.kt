@@ -47,7 +47,7 @@ fun TextEditor(
         } else {
           CurrentColors.value.colors.secondary.copy(alpha = 0.3f)
         }
-      } else Color.Red
+      } else SkRed
     }
   }
   Box(

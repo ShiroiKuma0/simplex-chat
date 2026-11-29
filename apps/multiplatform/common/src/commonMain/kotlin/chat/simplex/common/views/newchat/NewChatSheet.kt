@@ -1,5 +1,6 @@
 package chat.simplex.common.views.newchat
 
+import chat.simplex.common.ui.sk.Icon
 import SectionDividerSpaced
 import SectionItemView
 import SectionView
@@ -19,7 +20,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextRange
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
@@ -465,7 +466,8 @@ private fun NewChatButton(
 ) {
   SectionItemView(click, disabled = disabled) {
     Row {
-      Icon(icon, text, tint = if (disabled) MaterialTheme.colors.secondary else iconColor)
+      // downstream (shiroikuma): an icon left in the default colour is coloured by what the row does
+      Icon(icon, text, tint = if (disabled) MaterialTheme.colors.secondary else if (iconColor == MaterialTheme.colors.primary) chat.simplex.common.ui.sk.skIconColor(icon) else iconColor)
       TextIconSpaced(false)
       Text(text, color = if (disabled) MaterialTheme.colors.secondary else textColor)
     }

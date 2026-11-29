@@ -1,5 +1,8 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
+import chat.simplex.common.ui.sk.Button
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.*
@@ -21,7 +24,7 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.*
 import chat.simplex.common.views.onboarding.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 
 @Composable
 fun UserAddressLearnMore(showCreateAddressButton: Boolean = false) {
@@ -68,7 +71,7 @@ fun UserAddressLearnMore(showCreateAddressButton: Boolean = false) {
           contentPadding = PaddingValues(horizontal =  DEFAULT_PADDING * 2, vertical = DEFAULT_PADDING),
           colors = ButtonDefaults.buttonColors(MaterialTheme.colors.primary, disabledBackgroundColor = MaterialTheme.colors.secondary)
         ) {
-          Text(stringResource(MR.strings.create_simplex_address), style = MaterialTheme.typography.h2, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+          Text(stringResource(MR.strings.create_simplex_address), style = MaterialTheme.typography.h2, fontSize = 18.sp, fontWeight = FontWeight.Medium)
         }
 
         val closeAll = { ModalManager.start.closeModals() }

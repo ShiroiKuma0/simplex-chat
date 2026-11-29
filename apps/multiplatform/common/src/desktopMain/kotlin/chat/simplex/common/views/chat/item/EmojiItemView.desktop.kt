@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.dp
 import chat.simplex.common.model.MREmojiChar
 import chat.simplex.common.platform.desktopPlatform
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 
 @Composable
 actual fun EmojiText(text: String) {

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- downstream (shiroikuma): the Export / Import panel (ShiroikumaUIExim.kt) and its directory chooser -->
+  <string name="sk_x_cat_accounts">Accounts</string>
+  <string name="sk_x_cat_app_colors">App colors</string>
+  <string name="sk_x_cat_font">Font</string>
+  <string name="sk_x_cat_chat_list">Chat list</string>
+  <string name="sk_x_cat_chat_bubbles">Chat bubbles</string>
+  <string name="sk_x_cat_chat_view">Chat view</string>
+  <string name="sk_x_cat_delivery_ticks">Delivery ticks</string>
+  <string name="sk_x_title">Export / Import</string>
+  <string name="sk_x_export">Export</string>
+  <string name="sk_x_import">Import</string>
+  <string name="sk_x_export_directory">Export directory</string>
+  <string name="sk_x_dir_caption">Export directory (tap to choose)</string>
+  <string name="sk_x_dir_not_set">Not set — tap to choose a directory</string>
+  <string name="sk_x_status_no_directory">No directory set yet — pick one to enable one-tap export.</string>
+  <string name="sk_x_status_no_export">No export in this directory yet.</string>
+  <string name="sk_x_status_last_export">Last export: %1$s</string>
+  <string name="sk_x_select_all">Select all</string>
+  <string name="sk_x_no_categories">No categories selected.</string>
+  <string name="sk_x_random_passphrase">Accounts can\'t be exported while the database uses the initial random passphrase. Set a passphrase in Database passphrase &amp; export, or untick Accounts.</string>
+  <string name="sk_x_err_create_file">Could not create a file in the export directory.</string>
+  <string name="sk_x_export_file_fallback">export file</string>
+  <string name="sk_x_accounts_errors_warn">File errors in the accounts archive: %1$d — exported without those files.</string>
+  <string name="sk_x_export_done_title">✓ Export</string>
+  <string name="sk_x_export_done_text">Exported:\n\n%1$s</string>
+  <string name="sk_x_export_failed">Export failed</string>
+  <string name="sk_x_import_failed">Import failed</string>
+  <string name="sk_x_err_open_file">Could not open the file.</string>
+  <string name="sk_x_err_not_ours">Not a 白い熊 Simplex UI export (missing or wrong manifest).</string>
+  <string name="sk_x_err_none_in_file">The file contains none of the selected categories.</string>
+  <string name="sk_x_replace_title">Replace accounts?</string>
+  <string name="sk_x_replace_text">The archive contains an accounts backup — the full chat database. Importing it DELETES the current database (all profiles, contacts and messages) and replaces it with the archived one.</string>
+  <string name="sk_x_replace_confirm">Replace</string>
+  <string name="sk_x_summary_accounts_replaced">Accounts: chat database replaced</string>
+  <string name="sk_x_summary_accounts_replaced_errors">Accounts: chat database replaced (non-fatal errors: %1$d)</string>
+  <string name="sk_x_summary_settings">%1$s — settings: %2$d</string>
+  <string name="sk_x_summary_font_files">Font files: %1$d</string>
+  <string name="sk_x_import_done_title">✓ Import — full success</string>
+  <string name="sk_x_import_done_text">Restored:\n\n%1$s\n\nRestart to apply everything.</string>
+  <string name="sk_x_later">Later</string>
+  <string name="sk_x_restart_now">Restart now</string>
+</resources>

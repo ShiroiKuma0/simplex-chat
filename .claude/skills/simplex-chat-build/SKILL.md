@@ -221,6 +221,15 @@ git commit -m "android: fix IME-commit race in PlatformTextField" # full message
 
 This produces an identical `custom`.
 
+**After every rebase, run the two fork scripts** (black-yellow theme, from 7.1.5+002):
+
+```bash
+python3 -I scripts/shiroikuma/apply_imports.py   # points upstream's files at the drop-ins and colour roles; idempotent
+python3 -I scripts/shiroikuma/check_ja.py        # every translatable key has its Japanese
+```
+
+`apply_imports.py` switches upstream's screens to the fork's pill buttons, role-coloured icons and colour roles (`ui/sk/ShiroikumaWidgets.kt`, `ui/theme/ShiroikumaRoles.kt`) by their import lines alone, and rewrites Compose's `Color.Red` / `Green` / `White` / `Black` to `SkRed` / `SkStatusOk` / `SkOnMedia` / `SkScrim`. When an import block conflicts in the rebase, take upstream's side and run the script again; commit what it changes into the black-yellow commit. `check_ja.py` fails when a key has no Japanese, or when upstream has since translated a key that `ja/strings_sk_upstream.xml` carries — then delete that line there. The fork's own strings are a table in `scripts/shiroikuma/gen_strings.py` (writes `{base,ja}/strings_sk.xml`); never add fork strings to upstream's `strings.xml`. Fork files need `import chat.simplex.res.*`, not `chat.simplex.res.MR`. A quick compile check without packaging: `./gradlew :android:compileFossReleaseKotlin`.
+
 **Verify after rebase, before building:**
 
 ```bash

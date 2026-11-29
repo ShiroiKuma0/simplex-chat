@@ -1,5 +1,7 @@
 package chat.simplex.common.views
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
 import SectionTextFooter
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -21,7 +23,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -71,7 +73,7 @@ fun CreateProfile(chatModel: ChatModel, close: () -> Unit) {
   val focusRequester = remember { FocusRequester() }
 
   ModalBottomSheetLayout(
-    scrimColor = Color.Black.copy(alpha = 0.12F),
+    scrimColor = SkScrim.copy(alpha = 0.12F),
     modifier = Modifier.imePadding(),
     sheetContent = {
       GetImageBottomSheet(
@@ -423,7 +425,7 @@ fun ProfileNameField(name: MutableState<String>, placeholder: String = "", isVal
         } else {
           CurrentColors.value.colors.secondary.copy(alpha = 0.3f)
         }
-      } else Color.Red
+      } else SkRed
     }
   }
   val modifier = Modifier

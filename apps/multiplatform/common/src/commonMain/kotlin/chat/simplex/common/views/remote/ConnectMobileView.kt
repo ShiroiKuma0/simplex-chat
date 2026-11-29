@@ -1,5 +1,6 @@
 package chat.simplex.common.views.remote
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionDividerSpaced
 import SectionItemView
@@ -37,7 +38,7 @@ import chat.simplex.common.views.newchat.QRCode
 import chat.simplex.common.views.usersettings.*
 import chat.simplex.common.views.usersettings.networkAndServers.validPort
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -130,7 +131,7 @@ fun ConnectMobileLayout(
                 showMenu.value = false
               }
             } else {
-              ItemAction(stringResource(MR.strings.delete_verb), painterResource(MR.images.ic_delete), color = Color.Red) {
+              ItemAction(stringResource(MR.strings.delete_verb), painterResource(MR.images.ic_delete), color = SkRed) {
                 deleteHost(host)
                 showMenu.value = false
               }

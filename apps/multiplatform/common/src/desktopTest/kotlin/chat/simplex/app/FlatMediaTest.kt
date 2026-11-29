@@ -1,5 +1,6 @@
 package chat.simplex.app
 
+import chat.simplex.common.ui.theme.SkOnMedia
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
@@ -66,7 +67,7 @@ class FlatMediaTest {
   }
 
   private fun media(rowWidth: Int, content: MsgContent, flat: Boolean = true): Media {
-    val rendered = renderItem(rowWidth, content, flat) { item -> Box(Modifier.width(rowWidth.dp).background(Color.White)) { item() } }
+    val rendered = renderItem(rowWidth, content, flat) { item -> Box(Modifier.width(rowWidth.dp).background(SkOnMedia)) { item() } }
     val bitmap = Bitmap.makeFromImage(rendered)
     fun pixel(x: Int, y: Int) = Color(bitmap.getColor(x, y))
     fun red(x: Int, y: Int) = pixel(x, y).let { it.red > 0.8f && it.green < 0.2f && it.blue < 0.2f }

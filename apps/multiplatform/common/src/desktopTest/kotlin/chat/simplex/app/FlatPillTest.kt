@@ -1,5 +1,6 @@
 package chat.simplex.app
 
+import chat.simplex.common.ui.theme.SkScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -24,7 +25,7 @@ class FlatPillTest {
   private fun pillStart(gutter: Dp, item: @Composable () -> Unit): Int {
     val bitmap = Bitmap.makeFromImage(renderScene(width = 402, height = 100) {
       CompositionLocalProvider(LocalTerminalLayout provides true) {
-        Box(Modifier.size(402.dp, 100.dp).background(Color.Black)) {
+        Box(Modifier.size(402.dp, 100.dp).background(SkScrim)) {
           TerminalChatItemRow(sender = null, gutter = gutter, topGap = 0.dp) { item() }
         }
       }

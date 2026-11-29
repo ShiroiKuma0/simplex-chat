@@ -1,5 +1,6 @@
 package chat.simplex.common.views.badges
 
+import chat.simplex.common.ui.sk.TextButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape

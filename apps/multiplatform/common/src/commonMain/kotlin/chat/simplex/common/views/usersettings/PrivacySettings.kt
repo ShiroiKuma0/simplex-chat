@@ -16,7 +16,7 @@ import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -437,7 +437,7 @@ private fun showUserContactsReceiptsAlert(
         }
         ) {
           val t = stringResource(if (enable) MR.strings.receipts_contacts_enable_for_all else MR.strings.receipts_contacts_disable_for_all)
-          Text(t, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+          Text(t, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
         }
         SectionItemView({
           AlertManager.shared.hideAlert()
@@ -472,7 +472,7 @@ private fun showUserGroupsReceiptsAlert(
         }
         ) {
           val t = stringResource(if (enable) MR.strings.receipts_groups_enable_for_all else MR.strings.receipts_groups_disable_for_all)
-          Text(t, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+          Text(t, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
         }
         SectionItemView({
           AlertManager.shared.hideAlert()

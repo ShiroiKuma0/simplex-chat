@@ -1,5 +1,7 @@
 package chat.simplex.app
 
+import chat.simplex.common.ui.theme.SkOnMedia
+import chat.simplex.common.ui.theme.SkScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -32,7 +34,7 @@ class FlatAvatarTest {
     val rendered = try {
       appPrefs.profileImageCornerRadius.set(50f)
       renderScene(width = 40, height = 40) {
-        Box(Modifier.size(40.dp).background(Color.White).padding(6.dp)) {
+        Box(Modifier.size(40.dp).background(SkOnMedia).padding(6.dp)) {
           Box(Modifier.record(placed, "avatar")) { avatar() }
         }
       }
@@ -49,7 +51,7 @@ class FlatAvatarTest {
   fun avatarsFillTheirBox() {
     val channel = ChatInfo.Group(GroupInfo.sampleData.copy(useRelays = true), null)
     for (chatInfo in listOf(ChatInfo.Direct.sampleData, ChatInfo.Group.sampleData, ChatInfo.Local.sampleData, channel)) {
-      assertEquals(0..26, inkAcrossMiddle { ChatInfoImage(chatInfo, 27.dp, Color.Black) }, chatInfo.chatType.name)
+      assertEquals(0..26, inkAcrossMiddle { ChatInfoImage(chatInfo, 27.dp, SkScrim) }, chatInfo.chatType.name)
     }
     assertEquals(0..26, inkAcrossMiddle { ProfileImage(27.dp, photo) })
   }

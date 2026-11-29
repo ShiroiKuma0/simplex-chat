@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.group
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionCustomFooter
 import SectionDividerSpaced
@@ -20,7 +21,7 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.chatRelayDisplayName
 import chat.simplex.common.views.usersettings.SettingsActionItem
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.launch
 
 data class AvailableRelay(

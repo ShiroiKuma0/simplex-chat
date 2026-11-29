@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- downstream (shiroikuma): the Export / Import panel (ShiroikumaUIExim.kt) and its directory chooser -->
+  <string name="sk_x_cat_accounts">アカウント</string>
+  <string name="sk_x_cat_app_colors">アプリの色</string>
+  <string name="sk_x_cat_font">フォント</string>
+  <string name="sk_x_cat_chat_list">チャット一覧</string>
+  <string name="sk_x_cat_chat_bubbles">吹き出し</string>
+  <string name="sk_x_cat_chat_view">チャット画面</string>
+  <string name="sk_x_cat_delivery_ticks">配信の印</string>
+  <string name="sk_x_title">書き出し / 読み込み</string>
+  <string name="sk_x_export">書き出し</string>
+  <string name="sk_x_import">読み込み</string>
+  <string name="sk_x_export_directory">書き出し先ディレクトリ</string>
+  <string name="sk_x_dir_caption">書き出し先ディレクトリ（タップして選択）</string>
+  <string name="sk_x_dir_not_set">未設定 — タップしてディレクトリを選択</string>
+  <string name="sk_x_status_no_directory">ディレクトリが未設定です。選択すると、一度のタップで書き出せるようになります。</string>
+  <string name="sk_x_status_no_export">このディレクトリには、まだ書き出しがありません。</string>
+  <string name="sk_x_status_last_export">前回の書き出し: %1$s</string>
+  <string name="sk_x_select_all">すべて選択</string>
+  <string name="sk_x_no_categories">種類が選択されていません。</string>
+  <string name="sk_x_random_passphrase">データベースが初期のランダムなパスフレーズを使っている間は、アカウントを書き出せません。「データベースパスフレーズとエクスポート」でパスフレーズを設定するか、アカウントの選択を外してください。</string>
+  <string name="sk_x_err_create_file">書き出し先ディレクトリにファイルを作成できませんでした。</string>
+  <string name="sk_x_export_file_fallback">書き出しファイル</string>
+  <string name="sk_x_accounts_errors_warn">アカウントのアーカイブでファイルエラーが%1$d件ありました。該当するファイルを除いて書き出しました。</string>
+  <string name="sk_x_export_done_title">✓ 書き出し</string>
+  <string name="sk_x_export_done_text">書き出しました:\n\n%1$s</string>
+  <string name="sk_x_export_failed">書き出しに失敗しました</string>
+  <string name="sk_x_import_failed">読み込みに失敗しました</string>
+  <string name="sk_x_err_open_file">ファイルを開けませんでした。</string>
+  <string name="sk_x_err_not_ours">白い熊 Simplex UIの書き出しファイルではありません（マニフェストがないか、正しくありません）。</string>
+  <string name="sk_x_err_none_in_file">このファイルには、選択した種類が含まれていません。</string>
+  <string name="sk_x_replace_title">アカウントを置き換えますか？</string>
+  <string name="sk_x_replace_text">このアーカイブにはアカウントのバックアップ（チャットデータベース全体）が含まれています。読み込むと、現在のデータベース（すべてのプロフィール、連絡先、メッセージ）は削除され、アーカイブのデータベースに置き換えられます。</string>
+  <string name="sk_x_replace_confirm">置き換える</string>
+  <string name="sk_x_summary_accounts_replaced">アカウント: チャットデータベースを置き換えました</string>
+  <string name="sk_x_summary_accounts_replaced_errors">アカウント: チャットデータベースを置き換えました（致命的でないエラー: %1$d件）</string>
+  <string name="sk_x_summary_settings">%1$s: 設定%2$d件</string>
+  <string name="sk_x_summary_font_files">フォントファイル: %1$d件</string>
+  <string name="sk_x_import_done_title">✓ 読み込み — すべて成功</string>
+  <string name="sk_x_import_done_text">復元しました:\n\n%1$s\n\nすべてを反映するには再起動してください。</string>
+  <string name="sk_x_later">後で</string>
+  <string name="sk_x_restart_now">今すぐ再起動</string>
+</resources>

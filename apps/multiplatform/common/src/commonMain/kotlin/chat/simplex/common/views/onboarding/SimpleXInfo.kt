@@ -1,5 +1,8 @@
 package chat.simplex.common.views.onboarding
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
+import chat.simplex.common.ui.sk.Button
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.foundation.*
@@ -19,7 +22,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.TextLayoutResult
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -194,7 +197,7 @@ fun OnboardingActionButton(
   onboarding: OnboardingStage?,
   enabled: Boolean = true,
   icon: Painter? = null,
-  iconColor: Color = Color.White,
+  iconColor: Color = SkOnMedia,
   onclick: (() -> Unit)?
 ) {
   val label = if (labelArg != null) stringResource(labelId).format(labelArg) else stringResource(labelId)
@@ -215,7 +218,7 @@ fun OnboardingActionButton(
     if (icon != null) {
       Icon(icon, label, Modifier.padding(end = DEFAULT_PADDING_HALF), tint = iconColor)
     }
-    Text(label, style = MaterialTheme.typography.h2, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+    Text(label, style = MaterialTheme.typography.h2, fontSize = 18.sp, fontWeight = FontWeight.Medium)
   }
 }
 
