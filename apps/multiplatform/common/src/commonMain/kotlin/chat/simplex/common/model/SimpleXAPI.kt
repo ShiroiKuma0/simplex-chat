@@ -678,7 +678,10 @@ private const val MESSAGE_TIMEOUT: Int = 300_000_000
 object ChatController {
   private var chatCtrl: ChatCtrl? = -1
   // Spec: spec/state.md#appPrefs
-  val appPrefs: AppPreferences by lazy { AppPreferences() }
+  // downstream (shiroikuma): the role table may read the preferences only once they exist — a role
+  // read while AppPreferences is still being built (theme files are parsed in its constructor)
+  // would re-enter this lazy without end
+  val appPrefs: AppPreferences by lazy { AppPreferences().also { SkRoles.prefsReady = true } }
 
   val messagesChannel: Channel<API> = Channel()
 
