@@ -35,10 +35,10 @@ enum class SkRoleSection {
 
 /** What a role's default is computed from: the foundation colours and the roles themselves. */
 class SkRoleScope internal constructor() {
-  val background: Color get() = foundation(appPrefs.uiBackgroundColor.state.value, AppPreferences.DEFAULT_SHIROIKUMA_BLACK)
-  val text: Color get() = foundation(appPrefs.uiTextColor.state.value, AppPreferences.DEFAULT_SHIROIKUMA_YELLOW)
-  val accent: Color get() = foundation(appPrefs.uiAccentColor.state.value, AppPreferences.DEFAULT_SHIROIKUMA_YELLOW)
-  val muted: Color get() = foundation(appPrefs.uiSecondaryColor.state.value, AppPreferences.DEFAULT_UI_SECONDARY_COLOR)
+  val background: Color get() = foundation(if (SkRoles.prefsReady) appPrefs.uiBackgroundColor.state.value else null, AppPreferences.DEFAULT_SHIROIKUMA_BLACK)
+  val text: Color get() = foundation(if (SkRoles.prefsReady) appPrefs.uiTextColor.state.value else null, AppPreferences.DEFAULT_SHIROIKUMA_YELLOW)
+  val accent: Color get() = foundation(if (SkRoles.prefsReady) appPrefs.uiAccentColor.state.value else null, AppPreferences.DEFAULT_SHIROIKUMA_YELLOW)
+  val muted: Color get() = foundation(if (SkRoles.prefsReady) appPrefs.uiSecondaryColor.state.value else null, AppPreferences.DEFAULT_UI_SECONDARY_COLOR)
 
   /** Another role, as it stands now (its override, or its own default). */
   operator fun get(role: SkRole): Color = SkRoles.color(role)
@@ -175,6 +175,15 @@ enum class SkRole(
 object SkRoles {
   private val scope = SkRoleScope()
 
+  /**
+   * Set once `ChatController.appPrefs` exists. Until then every role answers with its default
+   * from the two primaries: a colour asked for while the preferences are being built (upstream
+   * parses the theme files there, and its theme tables name role-backed colours) must not reach
+   * for the preferences, or their lazy initialiser would call itself without end.
+   */
+  @Volatile
+  var prefsReady = false
+
   // The overrides, held as state so that every composable reading a role follows a change at once.
   private val overrides: MutableState<Map<String, Color>> by lazy { mutableStateOf(parse(appPrefs.uiRoleOverrides.get())) }
 
@@ -190,7 +199,7 @@ object SkRoles {
   }
 
   /** [role] as it stands now. [Color.Unspecified] only for a screen role that follows upstream's theme. */
-  fun color(role: SkRole): Color = overrides.value[role.key] ?: role.default(scope)
+  fun color(role: SkRole): Color = (if (prefsReady) overrides.value[role.key] else null) ?: role.default(scope)
 
   fun default(role: SkRole): Color = role.default(scope)
 
