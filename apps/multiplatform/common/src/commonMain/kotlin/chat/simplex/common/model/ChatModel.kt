@@ -4216,10 +4216,10 @@ sealed class CIStatus {
           SndCIStatusProgress.Complete -> MR.images.ic_double_check to metaColor
           SndCIStatusProgress.Partial -> MR.images.ic_double_check to paleMetaColor
         }
-        MsgReceiptStatus.BadMsgHash -> MR.images.ic_double_check to Color.Red
+        MsgReceiptStatus.BadMsgHash -> MR.images.ic_double_check to SkRed
       }
-      is SndErrorAuth -> MR.images.ic_close to Color.Red
-      is CISSndError -> MR.images.ic_close to Color.Red
+      is SndErrorAuth -> MR.images.ic_close to SkRed
+      is CISSndError -> MR.images.ic_close to SkRed
       is SndWarning -> MR.images.ic_warning_filled to WarningOrange
       is RcvNew -> MR.images.ic_circle_filled to primaryColor
       is RcvRead -> null
@@ -4315,9 +4315,9 @@ sealed class GroupSndStatus {
       is Sent -> MR.images.ic_check_filled to metaColor
       is Rcvd -> when(this.msgRcptStatus) {
         MsgReceiptStatus.Ok -> MR.images.ic_double_check to metaColor
-        MsgReceiptStatus.BadMsgHash -> MR.images.ic_double_check to Color.Red
+        MsgReceiptStatus.BadMsgHash -> MR.images.ic_double_check to SkRed
       }
-      is Error -> MR.images.ic_close to Color.Red
+      is Error -> MR.images.ic_close to SkRed
       is Warning -> MR.images.ic_warning_filled to WarningOrange
       is Invalid -> MR.images.ic_question_mark to metaColor
     }

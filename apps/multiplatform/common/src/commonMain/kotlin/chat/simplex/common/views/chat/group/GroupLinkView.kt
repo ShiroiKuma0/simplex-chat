@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.style.TextAlign
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -281,8 +281,8 @@ fun GroupLinkLayout(
               painterResource(MR.images.ic_delete),
               stringResource(MR.strings.delete_link),
               click = deleteLink,
-              iconColor = Color.Red,
-              textColor = Color.Red,
+              iconColor = SkRed,
+              textColor = SkRed,
             )
           }
           if (creatingGroup && close != null) {

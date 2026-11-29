@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.theme.SkRed
 import SectionItemView
 import SectionView
 import androidx.compose.foundation.layout.Column
@@ -15,7 +16,7 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
 import com.jakewharton.processphoenix.ProcessPhoenix
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
@@ -63,7 +64,7 @@ private fun shutdownAppAlert() {
           AlertManager.shared.hideAlert()
           shutdownApp()
         }) {
-          Text(stringResource(MR.strings.settings_shutdown), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+          Text(stringResource(MR.strings.settings_shutdown), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
         }
       }
     }

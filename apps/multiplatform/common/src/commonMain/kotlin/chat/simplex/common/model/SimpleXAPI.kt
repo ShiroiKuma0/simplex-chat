@@ -1,5 +1,7 @@
 package chat.simplex.common.model
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
 import SectionItemView
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -24,7 +26,7 @@ import chat.simplex.common.model.GroupFeature.Files
 import chat.simplex.common.model.MsgContent.MCUnknown
 import chat.simplex.common.model.SMPProxyFallback.AllowProtected
 import chat.simplex.common.model.SMPProxyMode.Always
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.badges.BadgeStore
@@ -297,6 +299,12 @@ class AppPreferences {
   val callIconScale = mkFloatPreference(SHARED_PREFS_CALL_ICON_SCALE, 2f)
   val appFontFamily = mkStrPreference(SHARED_PREFS_APP_FONT_FAMILY, null)
   val recentPickedColors = mkStrPreference(SHARED_PREFS_RECENT_PICKED_COLORS, null)
+  // downstream (shiroikuma): the black-yellow role table (ui/theme/ShiroikumaRoles.kt) — the roles
+  // 白い熊 has set apart, as "key=#aarrggbb;…" (a role not listed follows its default); and the
+  // arrangement of the UI page: section order and the sections that are open, comma-separated ids.
+  val uiRoleOverrides = mkStrPreference(SHARED_PREFS_UI_ROLE_OVERRIDES, null)
+  val uiSectionOrder = mkStrPreference(SHARED_PREFS_UI_SECTION_ORDER, null)
+  val uiSectionsOpen = mkStrPreference(SHARED_PREFS_UI_SECTIONS_OPEN, null)
   // directory the UI-page export/import writes to (Android: SAF tree URI string; desktop: plain
   // path). Device-local by design — deliberately excluded from every export category.
   val uiExportDirectory = mkStrPreference(SHARED_PREFS_UI_EXPORT_DIRECTORY, null)
@@ -628,6 +636,9 @@ class AppPreferences {
     private const val SHARED_PREFS_FONT_SCALE = "FontScale"
     // device-local export/import directory for the 白い熊 Simplex UI page — never itself exported
     private const val SHARED_PREFS_UI_EXPORT_DIRECTORY = "UiExportDirectory"
+    private const val SHARED_PREFS_UI_ROLE_OVERRIDES = "UiRoleOverrides"
+    private const val SHARED_PREFS_UI_SECTION_ORDER = "UiSectionOrder"
+    private const val SHARED_PREFS_UI_SECTIONS_OPEN = "UiSectionsOpen"
     // device-local automation gate (保存復元 contract) — never exported, see ShiroikumaAutomation.kt
     private const val SHARED_PREFS_SECONDARY_OPAQUE_APPLIED = "SecondaryOpaqueApplied"
     private const val SHARED_PREFS_AUTOMATION_ENABLED = "automation_enabled"

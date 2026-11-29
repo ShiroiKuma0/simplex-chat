@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings.networkAndServers
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionCustomFooter
 import SectionDividerSpaced
@@ -17,7 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.input.*
@@ -308,7 +309,7 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
       SectionView(generalGetString(MR.strings.settings_section_title_network_connection)) {
         val info = remember { chatModel.networkInfo }.value
         SettingsActionItemWithContent(icon = null, info.networkType.text) {
-          Icon(painterResource(MR.images.ic_circle_filled), stringResource(MR.strings.icon_descr_server_status_connected), tint = if (info.online) Color.Green else MaterialTheme.colors.error)
+          Icon(painterResource(MR.images.ic_circle_filled), stringResource(MR.strings.icon_descr_server_status_connected), tint = if (info.online) SkStatusOk else MaterialTheme.colors.error)
         }
       }
     }
@@ -857,7 +858,7 @@ fun ServersErrorFooter(errStr: String) {
     Icon(
       painterResource(MR.images.ic_error),
       contentDescription = stringResource(MR.strings.server_error),
-      tint = Color.Red,
+      tint = SkRed,
       modifier = Modifier
         .size(19.sp.toDp())
         .offset(x = 2.sp.toDp())

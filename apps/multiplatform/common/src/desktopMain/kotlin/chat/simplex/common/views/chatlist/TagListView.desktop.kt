@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chatlist
 
+import chat.simplex.common.ui.sk.Icon
 import SectionItemView
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,7 +20,7 @@ import chat.simplex.common.views.chat.item.isHeartEmoji
 import chat.simplex.common.views.chat.item.isShortEmoji
 import chat.simplex.common.views.helpers.toDp
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 
 @Composable
 actual fun ChatTagInput(name: MutableState<String>, showError: State<Boolean>, emoji: MutableState<String?>) {

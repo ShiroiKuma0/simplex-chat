@@ -58,22 +58,29 @@ object ThemeManager {
   // AFTER all theme resolution so every reader (MaterialTheme and direct CurrentColors users)
   // sees them. Null prefs follow the theme; defaults are black background / pure-yellow text.
   private fun ActiveTheme.withShiroikumaOverrides(): ActiveTheme {
-    val bg = appPrefs.uiBackgroundColor.get()?.colorFromReadableHex()
-    val text = appPrefs.uiTextColor.get()?.colorFromReadableHex()
-    val accent = appPrefs.uiAccentColor.get()?.colorFromReadableHex()
-    val secondary = appPrefs.uiSecondaryColor.get()?.colorFromReadableHex()
-    if (bg == null && text == null && accent == null && secondary == null) return this
+    // the mixed way: upstream's screens read these entries, and each entry is a role of its own.
+    // A role whose default is Unspecified follows upstream's theme until 白い熊 sets it.
+    fun role(r: SkRole, theme: Color): Color = SkRoles.color(r).takeIf { it != Color.Unspecified } ?: theme
+    val bg = role(SkRole.SCHEME_BACKGROUND, colors.background)
     val newColors = colors.copy(
-      primary = accent ?: colors.primary,
-      onPrimary = if (accent != null) (bg ?: Color.Black) else colors.onPrimary,
-      secondary = secondary ?: colors.secondary,
-      background = bg ?: colors.background,
-      surface = bg ?: colors.surface,
-      onBackground = text ?: colors.onBackground,
-      onSurface = text ?: colors.onSurface,
-      isLight = if (bg != null) bg.luminance() > 0.5f else colors.isLight,
+      primary = role(SkRole.SCHEME_PRIMARY, colors.primary),
+      primaryVariant = role(SkRole.SCHEME_PRIMARY_VARIANT, colors.primaryVariant),
+      secondary = role(SkRole.SCHEME_SECONDARY, colors.secondary),
+      secondaryVariant = role(SkRole.SCHEME_SECONDARY_VARIANT, colors.secondaryVariant),
+      background = bg,
+      surface = role(SkRole.SCHEME_SURFACE, colors.surface),
+      error = role(SkRole.SCHEME_ERROR, colors.error),
+      onPrimary = role(SkRole.SCHEME_ON_PRIMARY, colors.onPrimary),
+      onBackground = role(SkRole.SCHEME_ON_BACKGROUND, colors.onBackground),
+      onSurface = role(SkRole.SCHEME_ON_SURFACE, colors.onSurface),
+      isLight = bg.luminance() > 0.5f,
     )
-    val newAppColors = if (text != null) appColors.copy(title = text) else appColors
+    val newAppColors = appColors.copy(
+      title = role(SkRole.SCHEME_TITLE, appColors.title),
+      primaryVariant2 = role(SkRole.SCHEME_PRIMARY_VARIANT2, appColors.primaryVariant2),
+      sentQuote = role(SkRole.SCHEME_SENT_QUOTE, appColors.sentQuote),
+      receivedQuote = role(SkRole.SCHEME_RECEIVED_QUOTE, appColors.receivedQuote),
+    )
     return copy(colors = newColors, appColors = newAppColors)
   }
 

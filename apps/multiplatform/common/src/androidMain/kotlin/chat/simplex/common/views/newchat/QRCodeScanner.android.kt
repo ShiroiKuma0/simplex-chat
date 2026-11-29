@@ -1,5 +1,7 @@
 package chat.simplex.common.views.newchat
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.Button
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
@@ -31,7 +33,7 @@ import chat.simplex.res.*
 import com.google.accompanist.permissions.PermissionStatus
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.common.util.concurrent.ListenableFuture
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.delay
 import java.util.concurrent.*

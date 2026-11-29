@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.sk.Icon
 import CARD_PADDING
 import LocalCardScreen
 import SectionBottomSpacer
@@ -29,7 +30,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import chat.simplex.common.model.*
 import chat.simplex.common.model.ChatController.appPrefs
@@ -1361,7 +1362,7 @@ object AppearanceScope {
       "vi" to "Tiếng Việt",
       "zh-CN" to "简体中文"
     )
-    val values by remember(appPrefs.appLanguage.state.value) { mutableStateOf(supportedLanguages.map { it.key to it.value }) }
+    val values by remember(appPrefs.appLanguage.state.value) { mutableStateOf(skOfferedLanguages(appPrefs.appLanguage.state.value)) /* downstream (shiroikuma): the short list of ShiroikumaLanguage.kt */ }
     ExposedDropDownSettingRow(
       generalGetString(MR.strings.settings_section_title_language).lowercase().replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.US) else it.toString() },
       values,

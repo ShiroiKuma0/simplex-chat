@@ -34,7 +34,7 @@ import chat.simplex.common.helpers.saveAppLocale
 import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.res.*
 import dev.icerock.moko.resources.ImageResource
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.delay
 
 enum class AppIcon(val image: ImageResource) {

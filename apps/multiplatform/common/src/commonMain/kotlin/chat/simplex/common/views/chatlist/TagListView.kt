@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chatlist
 
+import chat.simplex.common.ui.sk.Icon
 import SectionCustomFooter
 import SectionItemView
 import TextIconSpaced
@@ -38,7 +39,7 @@ import chat.simplex.common.views.chat.item.ReactionIcon
 import chat.simplex.common.views.chat.topPaddingToContent
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.*
 
@@ -276,7 +277,7 @@ fun ModalData.TagListEditor(
         Icon(
           painterResource(MR.images.ic_error),
           contentDescription = stringResource(MR.strings.error),
-          tint = if (showErrorMessage) Color.Red else Color.Transparent,
+          tint = if (showErrorMessage) SkRed else Color.Transparent,
           modifier = Modifier
             .size(19.sp.toDp())
             .offset(x = 2.sp.toDp())
@@ -311,7 +312,7 @@ private fun DeleteTagAction(rhId: Long?, tag: ChatTag, showMenu: MutableState<Bo
       deleteTagDialog(rhId, tag, saving)
       showMenu.value = false
     },
-    color = Color.Red
+    color = SkRed
   )
 }
 

@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat
 
+import chat.simplex.common.ui.sk.Icon
 import InfoRow
 import InfoRowEllipsis
 import SectionBottomSpacer
@@ -24,7 +25,7 @@ import androidx.compose.ui.platform.*
 import chat.simplex.common.views.call.CallMediaType
 import chat.simplex.common.views.chatlist.*
 import androidx.compose.ui.text.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
@@ -1146,7 +1147,7 @@ private fun ServerImage(subStatus: SubscriptionStatus) {
   Box(Modifier.size(18.dp)) {
     when (subStatus) {
       is SubscriptionStatus.Active ->
-        Icon(painterResource(MR.images.ic_circle_filled), stringResource(MR.strings.icon_descr_server_status_connected), tint = Color.Green)
+        Icon(painterResource(MR.images.ic_circle_filled), stringResource(MR.strings.icon_descr_server_status_connected), tint = SkStatusOk)
       is SubscriptionStatus.Pending ->
         Icon(painterResource(MR.images.ic_pending_filled), stringResource(MR.strings.icon_descr_server_status_disconnected), tint = MaterialTheme.colors.secondary)
       is SubscriptionStatus.Removed, SubscriptionStatus.NoSub ->
@@ -1202,8 +1203,8 @@ fun SynchronizeConnectionButtonForce(syncConnectionForce: () -> Unit) {
     painterResource(MR.images.ic_warning),
     stringResource(MR.strings.renegotiate_encryption),
     click = syncConnectionForce,
-    textColor = Color.Red,
-    iconColor = Color.Red
+    textColor = SkRed,
+    iconColor = SkRed
   )
 }
 
@@ -1268,8 +1269,8 @@ private fun DeleteContactButton(onClick: () -> Unit) {
     painterResource(MR.images.ic_delete),
     stringResource(MR.strings.button_delete_contact),
     click = onClick,
-    textColor = Color.Red,
-    iconColor = Color.Red,
+    textColor = SkRed,
+    iconColor = SkRed,
   )
 }
 

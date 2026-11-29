@@ -1,5 +1,6 @@
 package chat.simplex.common.views.database
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionItemViewSpaceBetween
 import SectionSpacer
@@ -17,7 +18,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontWeight
@@ -275,7 +276,7 @@ fun ChatStoppedView() {
   SettingsActionItem(
     icon = painterResource(MR.images.ic_report_filled),
     text = stringResource(MR.strings.chat_is_stopped),
-    iconColor = Color.Red,
+    iconColor = SkRed,
   )
 }
 
@@ -340,7 +341,7 @@ fun PassphraseField(
   } else painterResource(MR.images.ic_error)
   val iconColor = if (valid) {
     if (showStrength && key.value.isNotEmpty()) PassphraseStrength.check(key.value).color else MaterialTheme.colors.secondary
-  } else Color.Red
+  } else SkRed
   val keyboard = LocalSoftwareKeyboardController.current
   val keyboardOptions = KeyboardOptions(
     imeAction = if (keyboardActions.onNext != null) ImeAction.Next else ImeAction.Done,
@@ -519,7 +520,7 @@ private fun passphraseEntropy(s: String): Double {
 }
 
 enum class PassphraseStrength(val color: Color) {
-  VERY_WEAK(Color.Red), WEAK(WarningOrange), REASONABLE(WarningYellow), STRONG(SimplexGreen);
+  VERY_WEAK(SkRed), WEAK(WarningOrange), REASONABLE(WarningYellow), STRONG(SimplexGreen);
 
   companion object {
     fun check(s: String) = with(passphraseEntropy(s)) {

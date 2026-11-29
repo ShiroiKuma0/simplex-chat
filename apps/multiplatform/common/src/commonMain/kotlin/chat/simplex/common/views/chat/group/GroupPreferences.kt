@@ -22,7 +22,7 @@ import chat.simplex.common.platform.ColumnWithScrollBar
 import chat.simplex.common.platform.chatModel
 import chat.simplex.common.views.usersettings.SettingsActionItem
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.*
 
 private val featureRoles: List<Pair<GroupMemberRole?, String>> = listOf(

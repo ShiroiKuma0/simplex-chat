@@ -1,5 +1,6 @@
 package chat.simplex.app.views.call
 
+import chat.simplex.common.ui.sk.Icon
 import android.Manifest
 import android.app.*
 import android.content.*
@@ -245,7 +246,7 @@ fun CallActivityView() {
         activity.boundService?.updateNotification()
       }
     }
-    Box(Modifier.background(Color.Black)) {
+    Box(Modifier.background(SkScrim)) {
       if (call != null) {
         val permissionsState = rememberMultiplePermissionsState(
           permissions = if (callHasVideo()) {
@@ -388,7 +389,7 @@ fun IncomingCallLockScreenAlertLayout(
       }
       Spacer(Modifier.fillMaxHeight().weight(1f))
       Row {
-        LockScreenCallButton(stringResource(MR.strings.reject), painterResource(R.drawable.ic_call_end_filled), Color.Red, rejectCall)
+        LockScreenCallButton(stringResource(MR.strings.reject), painterResource(R.drawable.ic_call_end_filled), SkRed, rejectCall)
         Spacer(Modifier.size(48.dp))
         LockScreenCallButton(stringResource(MR.strings.ignore), painterResource(R.drawable.ic_close), MaterialTheme.colors.primary, ignoreCall)
         Spacer(Modifier.size(48.dp))

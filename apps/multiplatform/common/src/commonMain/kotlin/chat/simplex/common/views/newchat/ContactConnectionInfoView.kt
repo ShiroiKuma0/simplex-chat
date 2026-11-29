@@ -1,5 +1,6 @@
 package chat.simplex.common.views.newchat
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionDividerSpaced
 import SectionTextFooter
@@ -15,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.unit.dp
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import chat.simplex.common.model.*
 import chat.simplex.common.ui.theme.*
@@ -189,8 +190,8 @@ fun DeleteButton(onClick: () -> Unit) {
     painterResource(MR.images.ic_delete),
     stringResource(MR.strings.delete_verb),
     click = onClick,
-    textColor = Color.Red,
-    iconColor = Color.Red,
+    textColor = SkRed,
+    iconColor = SkRed,
   )
 }
 

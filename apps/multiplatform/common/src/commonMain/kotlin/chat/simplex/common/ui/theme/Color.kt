@@ -13,9 +13,19 @@ fun oklch(L: Float, C: Float, H: Float, alpha: Float = 1f): Color {
   return Color(L, C * cos(hRad), C * sin(hRad), alpha, ColorSpaces.Oklab)
 }
 
-val Indigo = Color(0xFF9966FF)
-val SimplexBlue = Color(0, 136, 255, 255)  // If this value changes also need to update #0088ff in string resource files
-val SimplexGreen = Color(77, 218, 103, 255)
+// downstream (shiroikuma): a settable role; upstream's value Color(0xFF9966FF) is its default (ShiroikumaRoles.kt)
+val Indigo: Color get() = SkRoles.color(SkRole.UP_INDIGO)
+// downstream (shiroikuma): a settable role; upstream's value Color(0, 136, 255, 255) is its default (ShiroikumaRoles.kt)
+val SimplexBlue: Color get() = SkRoles.color(SkRole.UP_BLUE)  // If this value changes also need to update #0088ff in string resource files
+// downstream (shiroikuma): a settable role; upstream's value Color(77, 218, 103, 255) is its default (ShiroikumaRoles.kt)
+val SimplexGreen: Color get() = SkRoles.color(SkRole.UP_GREEN)
+// downstream (shiroikuma): what upstream's screens wrote as Compose's own Color.Red / Color.Green /
+// Color.White / Color.Black — each a settable role with upstream's value as its default (green
+// excepted, see the role). scripts/shiroikuma/apply_imports.py rewrites the call sites.
+val SkRed: Color get() = SkRoles.color(SkRole.UP_RED)
+val SkStatusOk: Color get() = SkRoles.color(SkRole.UP_STATUS_OK)
+val SkOnMedia: Color get() = SkRoles.color(SkRole.UP_ON_MEDIA)
+val SkScrim: Color get() = SkRoles.color(SkRole.UP_SCRIM)
 val SecretColor = Color(0x40808080)
 val LightGray = Color(241, 242, 246, 255)
 val DarkGray = Color(43, 44, 46, 255)
@@ -27,8 +37,10 @@ val ToolbarDark = Color(80, 80, 80, 12)
 val SettingsSecondaryLight = Color(200, 196, 195, 90)
 val GroupDark = Color(80, 80, 80, 60)
 val IncomingCallLight = Color(239, 237, 236, 255)
-val WarningOrange = Color(255, 127, 0, 255)
-val WarningYellow = Color(255, 192, 0, 255)
+// downstream (shiroikuma): a settable role; upstream's value Color(255, 127, 0, 255) is its default (ShiroikumaRoles.kt)
+val WarningOrange: Color get() = SkRoles.color(SkRole.UP_ORANGE)
+// downstream (shiroikuma): a settable role; upstream's value Color(255, 192, 0, 255) is its default (ShiroikumaRoles.kt)
+val WarningYellow: Color get() = SkRoles.color(SkRole.UP_YELLOW)
 val FileLight = Color(191, 194, 199, 255)
 val FileDark = Color(94, 94, 98, 255)
 

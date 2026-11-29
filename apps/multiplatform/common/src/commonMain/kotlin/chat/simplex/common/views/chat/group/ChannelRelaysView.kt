@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.group
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionItemView
 import SectionItemViewLongClickable
@@ -21,7 +22,7 @@ import chat.simplex.common.views.chat.item.ItemAction
 import chat.simplex.common.views.chatlist.setGroupMembers
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 
 @Composable
 fun ChannelRelaysView(
@@ -194,14 +195,14 @@ private fun ownerRelayStatusText(member: GroupMember, groupRelays: List<GroupRel
 
 fun relayConnStatus(member: GroupMember): Pair<String, Color> {
   when (member.memberStatus) {
-    GroupMemberStatus.MemLeft -> return generalGetString(MR.strings.relay_conn_status_removed_by_operator) to Color.Red
-    GroupMemberStatus.MemRemoved, GroupMemberStatus.MemGroupDeleted -> return member.memberStatus.text to Color.Red
+    GroupMemberStatus.MemLeft -> return generalGetString(MR.strings.relay_conn_status_removed_by_operator) to SkRed
+    GroupMemberStatus.MemRemoved, GroupMemberStatus.MemGroupDeleted -> return member.memberStatus.text to SkRed
     else -> {}
   }
   return when (member.activeConn?.connStatus) {
-    is ConnStatus.Ready -> generalGetString(MR.strings.relay_conn_status_connected) to Color.Green
-    is ConnStatus.Deleted -> generalGetString(MR.strings.relay_conn_status_deleted) to Color.Red
-    is ConnStatus.Failed -> generalGetString(MR.strings.relay_conn_status_failed) to Color.Red
+    is ConnStatus.Ready -> generalGetString(MR.strings.relay_conn_status_connected) to SkStatusOk
+    is ConnStatus.Deleted -> generalGetString(MR.strings.relay_conn_status_deleted) to SkRed
+    is ConnStatus.Failed -> generalGetString(MR.strings.relay_conn_status_failed) to SkRed
     else -> generalGetString(MR.strings.relay_conn_status_connecting) to WarningYellow
   }
 }

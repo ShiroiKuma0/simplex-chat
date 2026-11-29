@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chatlist
 
+import chat.simplex.common.ui.sk.Icon
 import SectionItemView
 import SectionItemViewLongClickable
 import TextIconSpaced
@@ -16,7 +17,7 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.TextStyle
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
@@ -468,7 +469,7 @@ fun UserProfilePickerItem(
           ) {
             Text(
               unreadCountStr(unreadCount),
-              color = Color.White,
+              color = SkOnMedia,
               fontSize = 10.sp,
               modifier = Modifier
                 .background(if (u.showNtfs) MaterialTheme.colors.primaryVariant else MaterialTheme.colors.secondary, shape = CircleShape)
@@ -520,7 +521,8 @@ fun UserProfileRow(u: User, enabled: Boolean = remember { chatModel.chatRunning 
 @Composable
 fun UserPickerOptionRow(icon: Painter, text: String, click: (() -> Unit)? = null, disabled: Boolean = false) {
   SectionItemView(click, disabled = disabled, extraPadding = appPlatform.isDesktop) {
-    Icon(icon, text, tint = if (disabled) MaterialTheme.colors.secondary else MaterialTheme.colors.secondary)
+    // downstream (shiroikuma): the icon is coloured by what the row does
+    Icon(icon, text, tint = if (disabled) chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.ROW_ICON_DISABLED) else chat.simplex.common.ui.sk.skIconColor(icon))
     TextIconSpaced()
     Text(text = text, color = if (disabled) MaterialTheme.colors.secondary else Color.Unspecified)
   }
@@ -677,7 +679,7 @@ fun HostDisconnectButton(onClick: (() -> Unit)?) {
 fun BoxScope.userUnreadBadge(unreadCount: Int, userMuted: Boolean, hasPadding: Boolean) {
   Text(
     if (unreadCount > 0) unreadCountStr(unreadCount) else "",
-    color = Color.White,
+    color = SkOnMedia,
     fontSize = 10.sp,
     style = TextStyle(textAlign = TextAlign.Center),
     modifier = Modifier
