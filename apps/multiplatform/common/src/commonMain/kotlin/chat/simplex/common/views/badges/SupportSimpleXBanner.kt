@@ -13,7 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import chat.simplex.common.BuildConfigCommon
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
@@ -62,7 +62,7 @@ fun SupportSimpleXBanner(
             title,
             style = MaterialTheme.typography.body1,
             fontWeight = FontWeight.SemiBold,
-            color = if (warning) Color.Red else MaterialTheme.colors.primary,
+            color = if (warning) SkRed else MaterialTheme.colors.primary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
           )

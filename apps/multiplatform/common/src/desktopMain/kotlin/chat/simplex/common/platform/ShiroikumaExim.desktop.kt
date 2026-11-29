@@ -2,6 +2,8 @@ package chat.simplex.common.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import chat.simplex.common.views.helpers.generalGetString
+import chat.simplex.res.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -28,7 +30,7 @@ actual class DirectoryChooserLauncher actual constructor() {
     val res = withContext(Dispatchers.IO) {
       val chooser = JFileChooser(initialDir?.let(::File)).apply {
         fileSelectionMode = JFileChooser.DIRECTORIES_ONLY
-        dialogTitle = "Export directory"
+        dialogTitle = generalGetString(MR.strings.sk_x_export_directory)
       }
       if (chooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) chooser.selectedFile?.absolutePath else null
     }

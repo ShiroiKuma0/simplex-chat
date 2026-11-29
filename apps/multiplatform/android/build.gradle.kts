@@ -125,6 +125,8 @@ android {
         "vi",
         "zh-rCN"
     )
+    // downstream (shiroikuma): languages the fork's “App language” list offers beyond upstream's
+    android.defaultConfig.resourceConfigurations += listOf("pt", "zh-rTW", "lv")
     ndkVersion = "23.1.7779620"
     if (isBundle) {
         defaultConfig.ndk.abiFilters("arm64-v8a", "armeabi-v7a")

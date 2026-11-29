@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat
 
+import chat.simplex.common.ui.sk.Icon
 import TextIconSpaced
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -22,7 +23,7 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.IncognitoOptionImage
 import chat.simplex.common.views.usersettings.IncognitoView
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 
 private val USER_ROW_AVATAR_SIZE = 42.dp

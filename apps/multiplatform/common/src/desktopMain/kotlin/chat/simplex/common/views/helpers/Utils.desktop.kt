@@ -1,5 +1,6 @@
 package chat.simplex.common.views.helpers
 
+import chat.simplex.common.ui.theme.SkOnMedia
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontStyle
@@ -33,7 +34,7 @@ private const val MAX_SOURCE_IMAGE_DIMENSION = 16384
 // source cap can't blow up memory. Sized to the full-screen target's area (~18.7 MP -> ~75 MB at 4 bytes/px).
 private const val MAX_DECODED_PIXELS = MAX_IMAGE_DIMENSION * MAX_IMAGE_DIMENSION
 private fun fontStyle(color: String) =
-  SpanStyle(color = Color(color.replace("#", "ff").toLongOrNull(16) ?: Color.White.toArgb().toLong()))
+  SpanStyle(color = Color(color.replace("#", "ff").toLongOrNull(16) ?: SkOnMedia.toArgb().toLong()))
 
 actual fun escapedHtmlToAnnotatedString(text: String, density: Density): AnnotatedString = try {
   buildAnnotatedString {

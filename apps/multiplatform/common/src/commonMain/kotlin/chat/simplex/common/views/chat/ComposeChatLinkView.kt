@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -12,7 +13,7 @@ import chat.simplex.common.model.MsgChatLink
 import chat.simplex.common.ui.theme.appColors
 import chat.simplex.common.views.helpers.ProfileImage
 import chat.simplex.common.views.helpers.centeredIn
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import chat.simplex.res.*
 
 @Composable

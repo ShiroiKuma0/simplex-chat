@@ -15,6 +15,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
 import chat.simplex.common.helpers.APPLICATION_ID
+import chat.simplex.common.views.helpers.generalGetString
+import chat.simplex.res.*
 import java.io.File
 
 // downstream (shiroikuma): Android side of ShiroikumaDiag — the diag directory, the recording
@@ -38,20 +40,20 @@ actual fun diagUpdateNotification(recording: List<String>) {
   }
   try {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-      nm.createNotificationChannel(NotificationChannel(DIAG_CHANNEL, "Diagnostics recording", NotificationManager.IMPORTANCE_LOW))
+      nm.createNotificationChannel(NotificationChannel(DIAG_CHANNEL, generalGetString(MR.strings.sk_diag_ntf_channel), NotificationManager.IMPORTANCE_LOW))
     }
     val which = recording.joinToString(", ")
     val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     val b = NotificationCompat.Builder(c, DIAG_CHANNEL)
       .setSmallIcon(android.R.drawable.ic_menu_edit)
-      .setContentTitle("Recording diagnostics")
+      .setContentTitle(generalGetString(MR.strings.sk_diag_ntf_title))
       .setContentText(which)
       .setStyle(NotificationCompat.BigTextStyle().bigText(which))
       .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setPriority(NotificationCompat.PRIORITY_LOW)
-      .addAction(0, "Mark", PendingIntent.getBroadcast(c, 1, Intent(DIAG_ACTION_MARK).setClass(c, ShiroikumaDiagReceiver::class.java), flags))
-      .addAction(0, "Turn all off", PendingIntent.getBroadcast(c, 2, Intent(DIAG_ACTION_ALL_OFF).setClass(c, ShiroikumaDiagReceiver::class.java), flags))
+      .addAction(0, generalGetString(MR.strings.sk_diag_ntf_mark), PendingIntent.getBroadcast(c, 1, Intent(DIAG_ACTION_MARK).setClass(c, ShiroikumaDiagReceiver::class.java), flags))
+      .addAction(0, generalGetString(MR.strings.sk_diag_ntf_all_off), PendingIntent.getBroadcast(c, 2, Intent(DIAG_ACTION_ALL_OFF).setClass(c, ShiroikumaDiagReceiver::class.java), flags))
     c.packageManager.getLaunchIntentForPackage(c.packageName)?.let {
       b.setContentIntent(PendingIntent.getActivity(c, 3, it, flags))
     }

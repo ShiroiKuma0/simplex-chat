@@ -1,5 +1,7 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.sk.TextButton
+import chat.simplex.common.ui.sk.Icon
 import SectionItemView
 import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.foundation.*
@@ -21,7 +23,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.text.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -31,6 +33,7 @@ import chat.simplex.common.model.*
 import chat.simplex.common.model.ChatModel.controller
 import chat.simplex.common.model.ChatModel.currentUser
 import chat.simplex.common.platform.*
+import chat.simplex.common.ui.sk.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.chat.*
 import chat.simplex.common.views.chatlist.openChat
@@ -228,7 +231,7 @@ fun ChatItemView(
                     }
                   },
                   lineLimit = 1,
-                  color = if (m.onClick == null) MaterialTheme.colors.secondary else MenuTextColor
+                  color = if (m.onClick == null) MaterialTheme.colors.secondary else Color.Unspecified
                 )
               }
             }
@@ -265,7 +268,7 @@ fun ChatItemView(
         Color.Unspecified
       }
       val iconTint = if (fullyVisible) {
-        Color.White
+        SkOnMedia
       } else {
         if (MaterialTheme.colors.isLight) {
           MaterialTheme.colors.secondary.mixWith(Color.White, mixAlpha)
@@ -385,7 +388,7 @@ fun ChatItemView(
               DefaultDropdownMenu(showMenu) {
                 DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages)
                 if (cItem.canBeDeletedForSelf) {
-                  Divider()
+                  SkMenuDivider()
                   SelectItemAction(showMenu, selectChatItem)
                 }
               }
@@ -402,7 +405,7 @@ fun ChatItemView(
                       ArchiveReportItemAction(cItem.id, cInfo.groupInfo.membership.memberActive, showMenu, archiveReports)
                     }
                     DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages, buttonText = stringResource(MR.strings.delete_report))
-                    Divider()
+                    SkMenuDivider()
                     SelectItemAction(showMenu, selectChatItem)
                   }
                 }
@@ -502,7 +505,7 @@ fun ChatItemView(
                       }
                     }
                     if (cItem.canBeDeletedForSelf) {
-                      Divider()
+                      SkMenuDivider()
                       SelectItemAction(showMenu, selectChatItem)
                     }
                   }
@@ -519,7 +522,7 @@ fun ChatItemView(
                     ItemInfoAction(cInfo, cItem, showItemDetails, showMenu)
                     DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages)
                     if (cItem.canBeDeletedForSelf) {
-                      Divider()
+                      SkMenuDivider()
                       SelectItemAction(showMenu, selectChatItem)
                     }
                   }
@@ -529,7 +532,7 @@ fun ChatItemView(
                     ItemInfoAction(cInfo, cItem, showItemDetails, showMenu)
                     DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages)
                     if (cItem.canBeDeletedForSelf) {
-                      Divider()
+                      SkMenuDivider()
                       SelectItemAction(showMenu, selectChatItem)
                     }
                   }
@@ -543,7 +546,7 @@ fun ChatItemView(
                     }
                     DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages)
                     if (cItem.canBeDeletedForSelf) {
-                      Divider()
+                      SkMenuDivider()
                       SelectItemAction(showMenu, selectChatItem)
                     }
                   }
@@ -552,7 +555,7 @@ fun ChatItemView(
                   DefaultDropdownMenu(showMenu) {
                     DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages)
                     if (selectedChatItems.value == null) {
-                      Divider()
+                      SkMenuDivider()
                       SelectItemAction(showMenu, selectChatItem)
                     }
                   }
@@ -569,7 +572,7 @@ fun ChatItemView(
                 ItemInfoAction(cInfo, cItem, showItemDetails, showMenu)
                 DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages)
                 if (cItem.canBeDeletedForSelf) {
-                  Divider()
+                  SkMenuDivider()
                   SelectItemAction(showMenu, selectChatItem)
                 }
               }
@@ -598,7 +601,7 @@ fun ChatItemView(
                 ItemInfoAction(cInfo, cItem, showItemDetails, showMenu)
                 DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = deleteMessageQuestionText(), deleteMessage, deleteMessages)
                 if (cItem.canBeDeletedForSelf) {
-                  Divider()
+                  SkMenuDivider()
                   SelectItemAction(showMenu, selectChatItem)
                 }
               }
@@ -677,7 +680,7 @@ fun ChatItemView(
                 ItemInfoAction(cInfo, cItem, showItemDetails, showMenu)
                 DeleteItemAction(chatsCtx, cInfo, cItem, revealed, showMenu, questionText = generalGetString(MR.strings.delete_message_cannot_be_undone_warning), deleteMessage, deleteMessages)
                 if (cItem.canBeDeletedForSelf) {
-                  Divider()
+                  SkMenuDivider()
                   SelectItemAction(showMenu, selectChatItem)
                 }
               }
@@ -791,11 +794,11 @@ fun ChatItemView(
                   MsgContentItemDropdownMenu()
                 }
                 is CIContent.RcvChatFeatureRejected -> {
-                  CIChatFeatureView(chatsCtx, cInfo, cItem, c.feature, Color.Red, revealed = revealed, showMenu = showMenu)
+                  CIChatFeatureView(chatsCtx, cInfo, cItem, c.feature, SkRed, revealed = revealed, showMenu = showMenu)
                   MsgContentItemDropdownMenu()
                 }
                 is CIContent.RcvGroupFeatureRejected -> {
-                  CIChatFeatureView(chatsCtx, cInfo, cItem, c.groupFeature, Color.Red, revealed = revealed, showMenu = showMenu)
+                  CIChatFeatureView(chatsCtx, cInfo, cItem, c.groupFeature, SkRed, revealed = revealed, showMenu = showMenu)
                   MsgContentItemDropdownMenu()
                 }
                 is CIContent.SndModerated -> DeletedItem()
@@ -857,7 +860,7 @@ fun CancelFileItemAction(
       showMenu.value = false
       cancelFileAlertDialog(fileId, cancelFile = cancelFile, cancelAction = cancelAction)
     },
-    color = Color.Red
+    color = SkRed
   )
 }
 
@@ -924,7 +927,7 @@ fun DeleteItemAction(
         deleteMessageAlertDialog(cItem, questionText, cInfo, deleteMessage = deleteMessage)
       }
     },
-    color = Color.Red
+    color = SkRed
   )
 }
 
@@ -942,7 +945,7 @@ fun ModerateItemAction(
       showMenu.value = false
       moderateMessageAlertDialog(cItem, questionText, deleteMessage = deleteMessage)
     },
-    color = Color.Red
+    color = SkRed
   )
 }
 
@@ -1051,7 +1054,7 @@ private fun ReportItemAction(
       )
       showMenu.value = false
     },
-    color = Color.Red
+    color = SkRed
   )
 }
 
@@ -1106,73 +1109,39 @@ fun showArchiveReportsAlert(ids: List<Long>, allowForAll: Boolean, archiveReport
   )
 }
 
+// downstream (shiroikuma): every row of a pop-up menu is the theme's menu row (ui/sk/
+// ShiroikumaWidgets.kt, black-yellow-theme → “Menus”): an outlined pill as wide as the menu, its
+// icon inside at the LEFT and coloured by what the row does — told from the icon itself — while
+// frame and label stay in the menu's colours. A row that deletes (upstream marks it red) lends the
+// Delete role to frame, icon and label; any other colour a caller asks for goes to frame and
+// label; a row whose icon says it opens something gets a ›.
 @Composable
-fun ItemAction(text: String, icon: Painter, color: Color = Color.Unspecified, onClick: () -> Unit) {
-  val finalColor = if (color == Color.Unspecified) {
-    MenuTextColor
-  } else color
-  DropdownMenuItem(onClick, contentPadding = PaddingValues(horizontal = DEFAULT_PADDING * 1.5f)) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-      Text(
-        text,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1F)
-          .padding(end = 15.dp),
-        color = finalColor
-      )
-      Icon(icon, text, tint = finalColor)
-    }
-  }
+private fun Color.isDeleteRed() = this == SkRed || this == MaterialTheme.colors.error
+
+@Composable
+private fun RowScope.MenuRowText(text: String, color: Color, maxLines: Int = Int.MAX_VALUE) {
+  Text(text, Modifier.weight(1F), color = color, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }
 
-/**
- * downstream (shiroikuma): a menu item drawn as the theme's pill — never filled, a thin accent
- * frame, label and icon in the accent colour. The menu's column is as wide as its widest item, so
- * every pill in one menu gets that width and none is stretched beyond it.
- */
 @Composable
-fun ItemActionPill(text: String, icon: Painter, color: Color = MaterialTheme.colors.primary, onClick: () -> Unit) {
-  val shape = RoundedCornerShape(50)
-  Row(
-    Modifier
-      .padding(horizontal = 10.dp, vertical = 4.dp)
-      .fillMaxWidth()
-      .clip(shape)
-      .background(MaterialTheme.colors.background)
-      .border(1.25.dp, color, shape)
-      .clickable(onClick = onClick)
-      .padding(horizontal = 18.dp, vertical = 9.dp),
-    verticalAlignment = Alignment.CenterVertically
-  ) {
-    Text(text, Modifier.weight(1f).padding(end = 14.dp), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    Icon(icon, text, tint = color)
+fun ItemAction(text: String, icon: Painter, color: Color = Color.Unspecified, onClick: () -> Unit) {
+  val delete = color.isDeleteRed() || skIconRole(icon) == SkIconRole.DELETE
+  val tint = if (delete) skRole(SkRole.DELETE) else skIconColor(icon)
+  SkMenuRow(onClick, color = if (delete) Color.Unspecified else color, destructive = delete, opens = skIconOpens(icon), leading = { Icon(icon, text, tint = tint) }) { c ->
+    MenuRowText(text, c)
   }
 }
 
 @Composable
 fun ItemAction(text: String, icon: ImageBitmap, textColor: Color = Color.Unspecified, iconColor: Color = Color.Unspecified, onClick: () -> Unit) {
-  val finalColor = if (textColor == Color.Unspecified) {
-    MenuTextColor
-  } else textColor
-  DropdownMenuItem(onClick, contentPadding = PaddingValues(horizontal = DEFAULT_PADDING * 1.5f)) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-      Text(
-        text,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1F)
-          .padding(end = 15.dp),
-        color = finalColor,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis
-      )
-      if (iconColor == Color.Unspecified) {
-        Image(icon, text, Modifier.size(22.dp))
-      } else {
-        Icon(icon, text, Modifier.size(22.dp), tint = iconColor)
-      }
+  SkMenuRow(onClick, color = if (textColor.isDeleteRed()) Color.Unspecified else textColor, destructive = textColor.isDeleteRed(), leading = {
+    if (iconColor == Color.Unspecified) {
+      Image(icon, text, Modifier.size(22.dp))
+    } else {
+      Icon(icon, text, Modifier.size(22.dp), tint = iconColor)
     }
+  }) { c ->
+    MenuRowText(text, c, maxLines = 1)
   }
 }
 
@@ -1184,60 +1153,22 @@ fun ItemAction(
   onClick: () -> Unit,
   lineLimit: Int = Int.MAX_VALUE
 ) {
-  val finalColor = if (color == Color.Unspecified) {
-    MenuTextColor
-  } else color
-  DropdownMenuItem(onClick, contentPadding = PaddingValues(horizontal = DEFAULT_PADDING * 1.5f)) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-      Text(
-        text,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1F)
-          .padding(end = 15.dp),
-        color = finalColor,
-        maxLines = lineLimit,
-        overflow = TextOverflow.Ellipsis
-      )
-      composable()
-    }
+  SkMenuRow(onClick, color = if (color.isDeleteRed()) Color.Unspecified else color, destructive = color.isDeleteRed(), leading = { composable() }) { c ->
+    MenuRowText(text, c, maxLines = lineLimit)
   }
 }
 
 @Composable
 fun ItemAction(text: String, icon: ImageVector, onClick: () -> Unit, color: Color = Color.Unspecified) {
-  val finalColor = if (color == Color.Unspecified) {
-    MenuTextColor
-  } else color
-  DropdownMenuItem(onClick, contentPadding = PaddingValues(horizontal = DEFAULT_PADDING * 1.5f)) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-      Text(
-        text,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1F)
-          .padding(end = 15.dp),
-        color = finalColor
-      )
-      Icon(icon, text, tint = finalColor)
-    }
+  SkMenuRow(onClick, color = if (color.isDeleteRed()) Color.Unspecified else color, destructive = color.isDeleteRed(), leading = { c -> Icon(icon, text, tint = c) }) { c ->
+    MenuRowText(text, c)
   }
 }
 
 @Composable
 fun ItemAction(text: String, color: Color = Color.Unspecified, onClick: () -> Unit) {
-  val finalColor = if (color == Color.Unspecified) {
-    MenuTextColor
-  } else color
-  DropdownMenuItem(onClick, contentPadding = PaddingValues(horizontal = DEFAULT_PADDING * 1.5f)) {
-    Text(
-      text,
-      modifier = Modifier
-        .fillMaxWidth()
-        .weight(1F)
-        .padding(end = 15.dp),
-      color = finalColor
-    )
+  SkMenuRow(onClick, color = if (color.isDeleteRed()) Color.Unspecified else color, destructive = color.isDeleteRed()) { c ->
+    MenuRowText(text, c)
   }
 }
 

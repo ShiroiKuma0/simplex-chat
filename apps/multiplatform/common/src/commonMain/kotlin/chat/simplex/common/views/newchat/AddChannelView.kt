@@ -1,5 +1,7 @@
 package chat.simplex.common.views.newchat
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
 import SectionItemView
 import SectionTextFooter
 import SectionView
@@ -34,7 +36,7 @@ import chat.simplex.common.views.usersettings.networkAndServers.NetworkAndServer
 import chat.simplex.common.views.chat.group.hostFromRelayLink
 import chat.simplex.res.*
 import java.net.URI
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.*
 
 @Composable
@@ -246,7 +248,7 @@ private fun ProfileStepView(
   }
 
   ModalBottomSheetLayout(
-    scrimColor = Color.Black.copy(alpha = 0.12F),
+    scrimColor = SkScrim.copy(alpha = 0.12F),
     modifier = Modifier.imePadding(),
     sheetContent = {
       GetImageBottomSheet(
@@ -483,8 +485,8 @@ private fun ProgressStepView(
           painterResource(MR.images.ic_delete),
           generalGetString(MR.strings.button_cancel_and_delete_channel),
           click = { showCancelAlert() },
-          textColor = Color.Red,
-          iconColor = Color.Red,
+          textColor = SkRed,
+          iconColor = SkRed,
         )
         val enabled = activeCount > 0
         SettingsActionItem(
@@ -601,7 +603,7 @@ fun chatRelayDisplayName(relay: UserChatRelay): String {
 fun RelayStatusIndicator(status: RelayStatus, connFailed: Boolean = false, memberStatus: GroupMemberStatus? = null) {
   val removed = memberStatus in listOf(GroupMemberStatus.MemLeft, GroupMemberStatus.MemRemoved, GroupMemberStatus.MemGroupDeleted)
   val isRejected = status == RelayStatus.Rejected
-  val color = if (connFailed || removed || isRejected) Color.Red else if (status == RelayStatus.Active) Color.Green else WarningYellow
+  val color = if (connFailed || removed || isRejected) SkRed else if (status == RelayStatus.Active) SkStatusOk else WarningYellow
   val text =
     if (connFailed) generalGetString(MR.strings.relay_status_failed)
     else if (isRejected) generalGetString(MR.strings.relay_status_rejected)

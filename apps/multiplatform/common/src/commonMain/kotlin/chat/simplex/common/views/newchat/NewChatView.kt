@@ -1,5 +1,6 @@
 package chat.simplex.common.views.newchat
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionItemView
 import SectionTextFooter
@@ -29,7 +30,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.unit.sp
 import chat.simplex.common.model.*

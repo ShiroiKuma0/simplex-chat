@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.group
 
+import chat.simplex.common.ui.sk.Icon
 import InfoRow
 import SectionBottomSpacer
 import SectionItemView
@@ -20,7 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -267,7 +268,7 @@ fun removeMemberDialog(rhId: Long?, groupInfo: GroupInfo, member: GroupMember, c
             AlertManager.shared.hideAlert()
             removeMember(rhId, groupInfo, member, withMessages = false, chatModel, close)
           }) {
-            Text(generalGetString(MR.strings.remove_member_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+            Text(generalGetString(MR.strings.remove_member_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
           }
           SectionItemView({
             AlertManager.shared.hideAlert()
@@ -286,13 +287,13 @@ fun removeMemberDialog(rhId: Long?, groupInfo: GroupInfo, member: GroupMember, c
             AlertManager.shared.hideAlert()
             removeMember(rhId, groupInfo, member, withMessages = false, chatModel, close)
           }) {
-            Text(generalGetString(MR.strings.remove_member_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+            Text(generalGetString(MR.strings.remove_member_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
           }
           SectionItemView({
             AlertManager.shared.hideAlert()
             removeMember(rhId, groupInfo, member, withMessages = true, chatModel, close)
           }) {
-            Text(generalGetString(MR.strings.remove_member_delete_messages_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+            Text(generalGetString(MR.strings.remove_member_delete_messages_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
           }
           SectionItemView({
             AlertManager.shared.hideAlert()
@@ -315,13 +316,13 @@ fun removeMemberDialog(rhId: Long?, groupInfo: GroupInfo, member: GroupMember, c
             AlertManager.shared.hideAlert()
             removeMember(rhId, groupInfo, member, withMessages = false, chatModel, close)
           }) {
-            Text(generalGetString(MR.strings.remove_member_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+            Text(generalGetString(MR.strings.remove_member_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
           }
           SectionItemView({
             AlertManager.shared.hideAlert()
             removeMember(rhId, groupInfo, member, withMessages = true, chatModel, close)
           }) {
-            Text(generalGetString(MR.strings.remove_member_delete_messages_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+            Text(generalGetString(MR.strings.remove_member_delete_messages_confirmation), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
           }
           SectionItemView({
             AlertManager.shared.hideAlert()
@@ -684,7 +685,7 @@ fun GroupMemberInfoLayout(
     val connFailedErr = member.activeConn?.connFailedErr
     if (connFailedErr != null) {
       SectionDividerSpaced()
-      SectionView(title = stringResource(MR.strings.info_row_connection_failed), icon = painterResource(MR.images.ic_warning), iconTint = Color.Red, leadingIcon = true) {
+      SectionView(title = stringResource(MR.strings.info_row_connection_failed), icon = painterResource(MR.images.ic_warning), iconTint = SkRed, leadingIcon = true) {
         SectionItemView {
           Text(
             connFailedErr,
@@ -807,8 +808,8 @@ fun BlockMemberButton(onClick: () -> Unit) {
     painterResource(MR.images.ic_back_hand),
     stringResource(MR.strings.block_member_button),
     click = onClick,
-    textColor = Color.Red,
-    iconColor = Color.Red,
+    textColor = SkRed,
+    iconColor = SkRed,
   )
 }
 
@@ -827,8 +828,8 @@ fun BlockForAllButton(onClick: () -> Unit) {
     painterResource(MR.images.ic_back_hand),
     stringResource(MR.strings.block_for_all),
     click = onClick,
-    textColor = Color.Red,
-    iconColor = Color.Red,
+    textColor = SkRed,
+    iconColor = SkRed,
   )
 }
 
@@ -850,8 +851,8 @@ fun RemoveMemberButton(useRelays: Boolean = false, isRelay: Boolean = false, onC
     painterResource(MR.images.ic_delete),
     stringResource(label),
     click = onClick,
-    textColor = Color.Red,
-    iconColor = Color.Red,
+    textColor = SkRed,
+    iconColor = SkRed,
   )
 }
 
@@ -861,8 +862,8 @@ fun DeleteMemberMessagesButton(onClick: () -> Unit) {
     painterResource(MR.images.ic_delete),
     stringResource(MR.strings.button_delete_member_messages),
     click = onClick,
-    textColor = Color.Red,
-    iconColor = Color.Red,
+    textColor = SkRed,
+    iconColor = SkRed,
   )
 }
 

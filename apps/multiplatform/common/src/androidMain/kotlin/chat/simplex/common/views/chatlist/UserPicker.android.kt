@@ -150,7 +150,7 @@ actual fun PlatformUserPicker(modifier: Modifier, pickerState: MutableStateFlow<
         .drawBehind {
           val pos = calculatePosition(dismissState)
           val colors = CurrentColors.value.colors
-          val resultingColor = if (colors.isLight) colors.onSurface.copy(alpha = ScrimOpacity) else Color.Black.copy(0.64f)
+          val resultingColor = if (colors.isLight) colors.onSurface.copy(alpha = ScrimOpacity) else SkScrim.copy(0.64f)
           drawRect(
             if (pos != 0f) resultingColor else Color.Transparent,
             alpha = calculateFraction(pos = pos)

@@ -631,8 +631,8 @@ fun sectionCardColor(): Color {
 }
 
 // downstream (shiroikuma): rounded accent outline + row divider for those now-black section cards
-fun sectionCardBorderColor(): Color = CurrentColors.value.colors.primary
-fun sectionCardDividerColor(): Color = CurrentColors.value.colors.primary.copy(alpha = 0.35f)
+fun sectionCardBorderColor(): Color = SkRoles.color(SkRole.CARD_FRAME)
+fun sectionCardDividerColor(): Color = SkRoles.color(SkRole.CARD_DIVIDER)
 
 fun Modifier.themedBackground(baseTheme: DefaultTheme = CurrentColors.value.base, bgLayerSize: MutableState<IntSize>?, bgLayer: GraphicsLayer?, overrideColor: Color? = null): Modifier {
   return drawBehind {

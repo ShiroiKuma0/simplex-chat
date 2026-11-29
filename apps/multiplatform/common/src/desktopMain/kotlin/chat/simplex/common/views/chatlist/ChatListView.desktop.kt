@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chatlist
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -18,7 +19,7 @@ import chat.simplex.common.views.call.Call
 import chat.simplex.common.views.chat.item.ItemAction
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -79,14 +80,14 @@ private fun ActiveCallInteractiveAreaOneHand(call: Call, showMenu: MutableState<
           painterResource(MR.images.ic_videocam_filled),
           stringResource(MR.strings.icon_descr_video_call),
           Modifier.size(12.dp),
-          tint = Color.White
+          tint = SkOnMedia
         )
       } else {
         Icon(
           painterResource(MR.images.ic_call_filled),
           stringResource(MR.strings.icon_descr_audio_call),
           Modifier.size(12.dp),
-          tint = Color.White
+          tint = SkOnMedia
         )
       }
     }
@@ -138,14 +139,14 @@ private fun ActiveCallInteractiveAreaNonOneHand(call: Call, showMenu: MutableSta
             painterResource(MR.images.ic_videocam_filled),
             stringResource(MR.strings.icon_descr_video_call),
             Modifier.size(18.dp),
-            tint = Color.White
+            tint = SkOnMedia
           )
         } else {
           Icon(
             painterResource(MR.images.ic_call_filled),
             stringResource(MR.strings.icon_descr_audio_call),
             Modifier.size(18.dp),
-            tint = Color.White
+            tint = SkOnMedia
           )
         }
       }

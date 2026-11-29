@@ -1,5 +1,7 @@
 package chat.simplex.common.views.chat
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.theme.SkRed
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -16,7 +18,7 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.DEFAULT_PADDING_HALF
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.*
 
@@ -85,7 +87,7 @@ fun SimplexNameView(
         }
       !verifiable -> Text(simplexName, style = nameStyle)
       verified == false ->
-        SimplexNameWithIcon(simplexName, nameStyle, MR.images.ic_close, Color.Red) { runVerify(manual = true) }
+        SimplexNameWithIcon(simplexName, nameStyle, MR.images.ic_close, SkRed) { runVerify(manual = true) }
       else -> {
         Text(simplexName, style = nameStyle)
         Text(

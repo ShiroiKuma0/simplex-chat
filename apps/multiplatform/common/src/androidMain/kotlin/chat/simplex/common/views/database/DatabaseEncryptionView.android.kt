@@ -1,5 +1,6 @@
 package chat.simplex.common.views.database
 
+import chat.simplex.common.ui.sk.Icon
 import SectionItemView
 import SectionTextFooter
 import TextIconSpaced
@@ -15,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import chat.simplex.common.ui.theme.SimplexGreen
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 
 @Composable

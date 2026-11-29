@@ -1,10 +1,12 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.theme.SkRed
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
 import androidx.compose.ui.graphics.painter.Painter
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -221,7 +223,7 @@ private fun CIMetaText(
     StatusIconText(painterResource(MR.images.ic_verified), color)
   } else if (meta.msgVerified is MsgVerified.SigMissing) {
     Spacer(Modifier.width(4.dp))
-    StatusIconText(painterResource(MR.images.ic_verified_missing), Color.Red)
+    StatusIconText(painterResource(MR.images.ic_verified_missing), SkRed)
   }
 
   if (showTimestamp) {
@@ -394,7 +396,7 @@ fun MessageStatusIcon(meta: CIMeta, color: Color, paleColor: Color): Boolean {
     val tickColor = when {
       status is CIStatus.SndSent -> sentColor ?: statusColor
       // keep the red "bad message hash" warning regardless of the custom delivered color
-      delivered && statusColor != Color.Red -> rcvdColor ?: statusColor
+      delivered && statusColor != SkRed -> rcvdColor ?: statusColor
       else -> statusColor
     }
     val sentGlyph = remember { appPreferences.messageTickSentGlyph.state }.value

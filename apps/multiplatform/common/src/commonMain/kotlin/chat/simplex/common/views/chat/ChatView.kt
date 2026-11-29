@@ -1,5 +1,8 @@
 package chat.simplex.common.views.chat
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
+import chat.simplex.common.ui.sk.FloatingActionButton
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.desktop.ui.tooling.preview.Preview
@@ -21,7 +24,7 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.ui.text.font.FontWeight
@@ -1010,7 +1013,7 @@ fun ChatLayout(
       )
   ) {
     ModalBottomSheetLayout(
-      scrimColor = Color.Black.copy(alpha = 0.12F),
+      scrimColor = SkScrim.copy(alpha = 0.12F),
       sheetElevation = 0.dp,
       sheetContent = {
         ChooseAttachmentView(
@@ -1408,7 +1411,7 @@ fun BoxScope.ChatInfoToolbar(
   // Android only: for direct/local chats where the filter bar button is NOT shown, filter options go in the three-dots menu separated by a divider
   if (appPlatform.isAndroid && chatInfo !is ChatInfo.Group && showContentFilterButton &&
       !(chatInfo is ChatInfo.Direct && !canStartCall && activeCall == null)) {
-    menuItems.add { Divider() }
+    menuItems.add { chat.simplex.common.ui.sk.SkMenuDivider() }
     availableContent.value.forEach { filter ->
       menuItems.add {
         val isSelected = contentFilter.value == filter
@@ -1498,7 +1501,7 @@ fun BoxScope.ChatInfoToolbar(
     DefaultDropdownMenu(
       showMenu,
       modifier = Modifier.onSizeChanged { with(density) {
-        width.value = it.width.toDp().coerceAtLeast(250.dp)
+        width.value = it.width.toDp()
         if (oneHandUI.value && chatBottomBar.value && (appPlatform.isDesktop || (platform.androidApiLevel ?: 0) >= 30)) height.value = it.height.toDp()
       } },
       offset = DpOffset(-width.value, if (oneHandUI.value && chatBottomBar.value) -height.value else AppBarHeight)
@@ -1514,7 +1517,7 @@ fun BoxScope.ChatInfoToolbar(
     DefaultDropdownMenu(
       showContentFilterMenu,
       modifier = Modifier.onSizeChanged { with(density) {
-        contentFilterWidth.value = it.width.toDp().coerceAtLeast(250.dp)
+        contentFilterWidth.value = it.width.toDp()
         if (oneHandUI.value && chatBottomBar.value && (appPlatform.isDesktop || (platform.androidApiLevel ?: 0) >= 30)) contentFilterHeight.value = it.height.toDp()
       } },
       offset = DpOffset(-contentFilterWidth.value, if (oneHandUI.value && chatBottomBar.value) -contentFilterHeight.value else AppBarHeight)
@@ -1568,12 +1571,10 @@ fun BoxScope.ChatInfoToolbar(
         contentFilterMenuItems.forEach { it() }
       }
     }
-    // downstream (shiroikuma): the call menu holds two pills and is only as wide as the wider one.
     val callMenuWidth = remember { mutableStateOf(250.dp) }
     val callMenuHeight = remember { mutableStateOf(0.dp) }
     DefaultDropdownMenu(
       showCallMenu,
-      minWidth = 0.dp,
       modifier = Modifier.onSizeChanged { with(density) {
         callMenuWidth.value = it.width.toDp()
         if (oneHandUI.value && chatBottomBar.value && (appPlatform.isDesktop || (platform.androidApiLevel ?: 0) >= 30)) callMenuHeight.value = it.height.toDp()
@@ -1583,13 +1584,13 @@ fun BoxScope.ChatInfoToolbar(
       if (chatInfo is ChatInfo.Direct) {
         val callMenuItems: List<@Composable () -> Unit> = buildList {
           add {
-            ItemActionPill(stringResource(MR.strings.icon_descr_audio_call).capitalize(Locale.current), painterResource(MR.images.ic_call_500), onClick = {
+            ItemAction(stringResource(MR.strings.icon_descr_audio_call).capitalize(Locale.current), painterResource(MR.images.ic_call_500), onClick = {
               showCallMenu.value = false
               startCall(CallMediaType.Audio)
             })
           }
           add {
-            ItemActionPill(stringResource(MR.strings.icon_descr_video_call).capitalize(Locale.current), painterResource(MR.images.ic_videocam), onClick = {
+            ItemAction(stringResource(MR.strings.icon_descr_video_call).capitalize(Locale.current), painterResource(MR.images.ic_videocam), onClick = {
               showCallMenu.value = false
               startCall(CallMediaType.Video)
             })
@@ -2796,7 +2797,7 @@ fun BoxScope.FloatingButtons(
     val width = remember { mutableStateOf(250.dp) }
     DefaultDropdownMenu(
       showDropDown,
-      modifier = Modifier.onSizeChanged { with(density) { width.value = it.width.toDp().coerceAtLeast(250.dp) } },
+      modifier = Modifier.onSizeChanged { with(density) { width.value = it.width.toDp() } },
       offset = DpOffset(-DEFAULT_PADDING - width.value, 24.dp + fabSize + topPaddingToContent)
     ) {
       ItemAction(

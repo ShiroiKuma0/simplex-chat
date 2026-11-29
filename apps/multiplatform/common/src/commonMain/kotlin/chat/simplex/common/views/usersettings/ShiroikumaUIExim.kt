@@ -17,9 +17,15 @@ import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.common.model.SharedPreference
 import chat.simplex.common.model.json
 import chat.simplex.common.platform.*
+import chat.simplex.common.ui.theme.SkRole
+import chat.simplex.common.ui.theme.SkRoles
 import chat.simplex.common.ui.theme.ThemeManager
+import chat.simplex.common.ui.theme.skRole
 import chat.simplex.common.views.database.*
 import chat.simplex.common.views.helpers.*
+import chat.simplex.res.*
+import dev.icerock.moko.resources.StringResource
+import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
@@ -60,7 +66,7 @@ private const val UI_EXPORT_FORMAT = "shiroikuma-simplex-ui"
 // the SimpleX chat-database archive (all accounts/profiles with their keys, contacts and
 // messages), embedded verbatim as one entry inside the UI export ZIP
 private const val ACCOUNTS_ENTRY = "accounts.zip"
-internal val WARN_COLOR = Color(0xFFFF5252)
+internal val WARN_COLOR: Color get() = SkRoles.color(SkRole.WARNING)
 
 // ───────────────────────── categories ─────────────────────────
 
@@ -71,14 +77,18 @@ internal val WARN_COLOR = Color(0xFFFF5252)
 // Everything here is `on`. An item starts unticked only when what it holds is large, derived
 // AND re-creatable (downloaded map tiles, a regenerable thumbnail cache); this app exports
 // nothing of that kind.
-enum class UiEximCategory(val id: String, val label: String, val defaultSelected: Boolean = true) {
-  ACCOUNTS("accounts", "Accounts"),
-  APP_COLORS("app_colors", "App colors"),
-  FONT("font", "Font"),
-  CHAT_LIST("chat_list", "Chat list"),
-  CHAT_BUBBLES("chat_bubbles", "Chat bubbles"),
-  CHAT_VIEW("chat_view", "Chat view"),
-  DELIVERY_TICKS("delivery_ticks", "Delivery ticks");
+//
+// `contractLabel` is the untranslated name the 保存復元 / 応用管理 contract carries (LIST_CATEGORIES,
+// DESCRIBE's "contains", progress lines, the headless import summary) — it never changes with the
+// app language. `label` is the translated name this app's own screens show.
+enum class UiEximCategory(val id: String, val contractLabel: String, val label: StringResource, val defaultSelected: Boolean = true) {
+  ACCOUNTS("accounts", "Accounts", MR.strings.sk_x_cat_accounts),
+  APP_COLORS("app_colors", "App colors", MR.strings.sk_x_cat_app_colors),
+  FONT("font", "Font", MR.strings.sk_x_cat_font),
+  CHAT_LIST("chat_list", "Chat list", MR.strings.sk_x_cat_chat_list),
+  CHAT_BUBBLES("chat_bubbles", "Chat bubbles", MR.strings.sk_x_cat_chat_bubbles),
+  CHAT_VIEW("chat_view", "Chat view", MR.strings.sk_x_cat_chat_view),
+  DELIVERY_TICKS("delivery_ticks", "Delivery ticks", MR.strings.sk_x_cat_delivery_ticks);
 }
 
 // The one category with independently selectable parts: Font carries both the font settings
@@ -98,7 +108,7 @@ data class UiEximItem(
 
 fun uiEximItems(): List<UiEximItem> = buildList {
   for (cat in UiEximCategory.entries) {
-    add(UiEximItem(cat.id, cat.label, null, cat.defaultSelected))
+    add(UiEximItem(cat.id, cat.contractLabel, null, cat.defaultSelected))
     if (cat == UiEximCategory.FONT) {
       add(UiEximItem(UI_EXIM_FONT_FILES_ID, "Font files (.ttf/.otf)", cat.id, UI_EXIM_FONT_FILES_DEFAULT))
     }
@@ -246,16 +256,16 @@ fun uiExportFileName(): String =
 
 /** (message, isWarning) for the "last export" line — queried from the export directory. */
 fun uiLastExportStatus(dirUri: String?): Pair<String, Boolean> {
-  if (dirUri == null) return "No directory set yet — pick one to enable one-tap export." to true
+  if (dirUri == null) return generalGetString(MR.strings.sk_x_status_no_directory) to true
   val newest = uiExportDirFiles(dirUri)
     .filter {
       (it.name.startsWith(UI_EXPORT_PREFIX) || it.name.startsWith(UI_EXPORT_PREFIX_LEGACY)) &&
         it.name.endsWith(".zip")
     }
     .maxByOrNull { it.lastModified }
-    ?: return "No export in this directory yet." to true
+    ?: return generalGetString(MR.strings.sk_x_status_no_export) to true
   val ts = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(Date(newest.lastModified))
-  return "Last export: $ts" to false
+  return generalGetString(MR.strings.sk_x_status_last_export).format(ts) to false
 }
 
 // ───────────────────────── export / import engine ─────────────────────────
@@ -310,7 +320,7 @@ private fun writeUiExportZip(
           }
           zip.closeEntry()
         }
-        step(cat.label)
+        step(cat.contractLabel)
         continue
       }
       val obj = buildJsonObject {
@@ -321,7 +331,7 @@ private fun writeUiExportZip(
         }
       }
       entry("${cat.id}.json", obj.toString().toByteArray())
-      step(cat.label)
+      step(cat.contractLabel)
     }
     // the font files are their own selectable item, independent of the font settings
     if (sel.fontFiles) {
@@ -340,7 +350,12 @@ private class UiImportData(val entries: Map<String, ByteArray>, val accountsTmp:
  * Streams the archive: small JSON/font entries into memory, the accounts chat-database
  * archive (potentially huge) straight to a temp file — only when its import is wanted.
  */
-private fun readUiImportZip(openIn: () -> InputStream, wantAccounts: Boolean): UiImportData {
+private fun readUiImportZip(
+  openIn: () -> InputStream,
+  wantAccounts: Boolean,
+  // the headless path keeps the contract's wording; the panel passes the translated message
+  notOursMessage: String = "not a 白い熊 Simplex UI export (missing or wrong manifest)",
+): UiImportData {
   val entries = HashMap<String, ByteArray>()
   var accountsTmp: File? = null
   try {
@@ -366,7 +381,7 @@ private fun readUiImportZip(openIn: () -> InputStream, wantAccounts: Boolean): U
       runCatching { json.parseToJsonElement(it.decodeToString()).jsonObject }.getOrNull()
     }
     if (manifest?.get("format")?.jsonPrimitive?.contentOrNull != UI_EXPORT_FORMAT) {
-      error("not a 白い熊 Simplex UI export (missing or wrong manifest)")
+      error(notOursMessage)
     }
     return UiImportData(entries, accountsTmp)
   } catch (e: Throwable) {
@@ -378,8 +393,11 @@ private fun readUiImportZip(openIn: () -> InputStream, wantAccounts: Boolean): U
 /**
  * Upstream's database-import sequence (DatabaseView.importArchive), run with the chat
  * stopped: wipe current storage, import the archive, re-read app settings on next start.
+ *
+ * [localized] selects the summary's wording: translated for the panel's dialog, the contract's
+ * untranslated wording for the headless reply.
  */
-private suspend fun importAccountsArchive(archive: File): String {
+private suspend fun importAccountsArchive(archive: File, localized: Boolean): String {
   try {
     chatModel.controller.apiDeleteStorage()
     wallpapersDir.mkdirs()
@@ -388,6 +406,10 @@ private suspend fun importAccountsArchive(archive: File): String {
     appPrefs.shouldImportAppSettings.set(true)
     DatabaseUtils.ksDatabasePassword.remove()
     chatModel.chatDbChanged.value = true
+    if (localized) {
+      return if (errs.isEmpty()) generalGetString(MR.strings.sk_x_summary_accounts_replaced)
+      else generalGetString(MR.strings.sk_x_summary_accounts_replaced_errors).format(errs.size)
+    }
     return "Accounts: chat database replaced" +
       if (errs.isEmpty()) "" else " (${errs.size} non-fatal error${if (errs.size == 1) "" else "s"})"
   } finally {
@@ -396,7 +418,7 @@ private suspend fun importAccountsArchive(archive: File): String {
 }
 
 /** Applies the selected pref categories found in the archive; returns per-category summary lines. */
-private fun applyUiPrefEntries(entries: Map<String, ByteArray>, sel: UiEximSelection): List<String> {
+private fun applyUiPrefEntries(entries: Map<String, ByteArray>, sel: UiEximSelection, localized: Boolean): List<String> {
   val lines = ArrayList<String>()
   for (cat in UiEximCategory.entries) {
     if (cat !in sel.cats || cat == UiEximCategory.ACCOUNTS) continue
@@ -411,7 +433,10 @@ private fun applyUiPrefEntries(entries: Map<String, ByteArray>, sel: UiEximSelec
         is PrefSpec.Bool -> v.jsonPrimitive.booleanOrNull?.let { spec.pref.set(it); n++ }
       }
     }
-    lines.add("${cat.label}: $n setting${if (n == 1) "" else "s"}")
+    lines.add(
+      if (localized) generalGetString(MR.strings.sk_x_summary_settings).format(generalGetString(cat.label), n)
+      else "${cat.contractLabel}: $n setting${if (n == 1) "" else "s"}"
+    )
   }
   // font files restore independently of the font settings, matching their own `items` id
   if (sel.fontFiles) {
@@ -423,7 +448,10 @@ private fun applyUiPrefEntries(entries: Map<String, ByteArray>, sel: UiEximSelec
       fontsDir.mkdirs()
       File(fontsDir, fname).writeBytes(fontBytes); fn++
     }
-    if (fn > 0) lines.add("Font files: $fn file${if (fn == 1) "" else "s"}")
+    if (fn > 0) lines.add(
+      if (localized) generalGetString(MR.strings.sk_x_summary_font_files).format(fn)
+      else "Font files: $fn file${if (fn == 1) "" else "s"}"
+    )
   }
   return lines
 }
@@ -523,9 +551,9 @@ suspend fun runHeadlessUiImport(archive: File, sel: UiEximSelection): String {
   try {
     if (accountsTmp != null) {
       if (chatModel.chatRunning.value != false) stopChatAsync(chatModel)
-      lines.add(importAccountsArchive(accountsTmp))
+      lines.add(importAccountsArchive(accountsTmp, localized = false))
     }
-    withContext(Dispatchers.IO) { lines.addAll(applyUiPrefEntries(data.entries, sel)) }
+    withContext(Dispatchers.IO) { lines.addAll(applyUiPrefEntries(data.entries, sel, localized = false)) }
   } catch (e: Throwable) {
     accountsTmp?.delete()
     throw e
@@ -572,9 +600,9 @@ private fun showUiEximDoneDialog(title: String, message: String, buttons: List<P
       onDismissRequest = {}, // acknowledge via the buttons — they drive the auto-close chain
       buttons = {
         Column(Modifier.padding(horizontal = 22.dp).padding(top = 20.dp, bottom = 16.dp)) {
-          Text(title, fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colors.primary)
+          Text(title, fontSize = 19.sp, fontWeight = FontWeight.Bold, color = skRole(SkRole.DIALOG_TITLE))
           Spacer(Modifier.height(10.dp))
-          Text(message, fontSize = 14.sp, color = MaterialTheme.colors.primary)
+          Text(message, fontSize = 14.sp, color = skRole(SkRole.DIALOG_TEXT))
           Spacer(Modifier.height(16.dp))
           Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             buttons.forEachIndexed { i, (label, action) ->
@@ -584,9 +612,9 @@ private fun showUiEximDoneDialog(title: String, message: String, buttons: List<P
           }
         }
       },
-      backgroundColor = MaterialTheme.colors.background,
+      backgroundColor = skRole(SkRole.DIALOG_GROUND),
       shape = shape,
-      modifier = Modifier.border(2.dp, MaterialTheme.colors.primary, shape)
+      modifier = Modifier.border(2.dp, skRole(SkRole.DIALOG_FRAME), shape)
     )
   }
 }
@@ -598,12 +626,12 @@ private fun UiPillButton(label: String, onClick: () -> Unit) {
   Box(
     Modifier
       .clip(shape)
-      .background(MaterialTheme.colors.background)
-      .border(1.5.dp, MaterialTheme.colors.primary, shape)
+      .background(skRole(SkRole.BUTTON_GROUND))
+      .border(1.5.dp, skRole(SkRole.BUTTON_FRAME), shape)
       .clickable(onClick = onClick)
       .padding(horizontal = 20.dp, vertical = 6.dp)
   ) {
-    Text(label, color = MaterialTheme.colors.primary, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+    Text(label, color = skRole(SkRole.BUTTON_LABEL), fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1)
   }
 }
 
@@ -616,10 +644,10 @@ private fun UiEximCheckRow(label: String, checked: Boolean, bold: Boolean = fals
     Checkbox(
       checked,
       onCheckedChange = onChange,
-      colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colors.primary)
+      colors = CheckboxDefaults.colors(checkedColor = skRole(SkRole.CHECK_ON), uncheckedColor = skRole(SkRole.CHECK_OFF), checkmarkColor = skRole(SkRole.CHECK_MARK))
     )
     Spacer(Modifier.width(4.dp))
-    Text(label, fontSize = 15.sp, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal)
+    Text(label, fontSize = 15.sp, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal, color = skRole(SkRole.CHECK_LABEL))
   }
 }
 
@@ -637,9 +665,9 @@ private fun UiExportImportPanel(state: UiEximState) {
       ) {
         // heading styled like the page: bold accent, text-wide underline
         Column(Modifier.width(IntrinsicSize.Max)) {
-          Text("Export / Import", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colors.primary, maxLines = 1)
+          Text(stringResource(MR.strings.sk_x_title), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = skRole(SkRole.HEADING), maxLines = 1)
           Spacer(Modifier.height(2.dp))
-          Box(Modifier.fillMaxWidth().height(2.5.dp).background(MaterialTheme.colors.primary))
+          Box(Modifier.fillMaxWidth().height(2.5.dp).background(skRole(SkRole.HEADING)))
         }
         Spacer(Modifier.height(12.dp))
 
@@ -660,31 +688,31 @@ private fun UiExportImportPanel(state: UiEximState) {
           Modifier
             .fillMaxWidth()
             .clip(boxShape)
-            .border(2.dp, MaterialTheme.colors.primary, boxShape)
+            .border(2.dp, skRole(SkRole.DIALOG_FRAME), boxShape)
             .clickable { withLongRunningApi { dirLauncher.launch(dirUri) } }
             .padding(horizontal = 12.dp, vertical = 10.dp)
         ) {
-          Text("Export directory (tap to choose)", fontSize = 12.sp, color = MaterialTheme.colors.primary)
+          Text(stringResource(MR.strings.sk_x_dir_caption), fontSize = 12.sp, color = skRole(SkRole.DIM_GOLD))
           Text(
-            dirName ?: "Not set — tap to choose a directory",
+            dirName ?: stringResource(MR.strings.sk_x_dir_not_set),
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
-            color = if (dirName == null) WARN_COLOR else MaterialTheme.colors.onBackground
+            color = if (dirName == null) WARN_COLOR else skRole(SkRole.DIALOG_TEXT)
           )
         }
         Spacer(Modifier.height(6.dp))
         Text(
           status.first,
           fontSize = 14.sp,
-          color = if (status.second) WARN_COLOR else MaterialTheme.colors.secondary
+          color = if (status.second) WARN_COLOR else skRole(SkRole.DIM_GOLD)
         )
         Spacer(Modifier.height(8.dp))
 
-        UiEximCheckRow("Select all", checked = UiEximCategory.entries.all { state.checks[it] == true }, bold = true) { v ->
+        UiEximCheckRow(stringResource(MR.strings.sk_x_select_all), checked = UiEximCategory.entries.all { state.checks[it] == true }, bold = true) { v ->
           UiEximCategory.entries.forEach { state.checks[it] = v }
         }
         UiEximCategory.entries.forEach { cat ->
-          UiEximCheckRow(cat.label, checked = state.checks[cat] == true) { v -> state.checks[cat] = v }
+          UiEximCheckRow(stringResource(cat.label), checked = state.checks[cat] == true) { v -> state.checks[cat] = v }
         }
         Spacer(Modifier.height(14.dp))
 
@@ -697,29 +725,29 @@ private fun UiExportImportPanel(state: UiEximState) {
         // ArcaneChat-style button line: Cancel alone on the left, Import/Export on the right
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
           val busy = state.busy.value
-          UiPillButton("Cancel") { if (!busy) AlertManager.shared.hideAlert() }
+          UiPillButton(stringResource(MR.strings.cancel_verb)) { if (!busy) AlertManager.shared.hideAlert() }
           Spacer(Modifier.weight(1f))
           if (busy) {
-            CircularProgressIndicator(Modifier.size(22.dp), color = MaterialTheme.colors.primary, strokeWidth = 2.5.dp)
+            CircularProgressIndicator(Modifier.size(22.dp), color = skRole(SkRole.BUTTON_MAIN_FRAME), strokeWidth = 2.5.dp)
             Spacer(Modifier.width(10.dp))
           }
-          UiPillButton("Import") {
+          UiPillButton(stringResource(MR.strings.sk_x_import)) {
             if (!busy) {
               if (state.selection().isEmpty()) {
-                AlertManager.shared.showAlertMsg("Import", "No categories selected.")
+                AlertManager.shared.showAlertMsg(generalGetString(MR.strings.sk_x_import), generalGetString(MR.strings.sk_x_no_categories))
               } else {
                 withLongRunningApi { importLauncher.launch("*/*") }
               }
             }
           }
           Spacer(Modifier.width(8.dp))
-          UiPillButton("Export") { if (!busy) onUiExportClicked(state, saveAsLauncher) }
+          UiPillButton(stringResource(MR.strings.sk_x_export)) { if (!busy) onUiExportClicked(state, saveAsLauncher) }
         }
       }
     },
-    backgroundColor = MaterialTheme.colors.background,
+    backgroundColor = skRole(SkRole.DIALOG_GROUND),
     shape = shape,
-    modifier = Modifier.border(2.dp, MaterialTheme.colors.primary, shape)
+    modifier = Modifier.border(2.dp, skRole(SkRole.DIALOG_FRAME), shape)
   )
 }
 
@@ -729,32 +757,32 @@ private fun onUiExportClicked(state: UiEximState, saveAsLauncher: FileChooserLau
   val sel = state.selection()
   val cats = sel.cats
   if (sel.isEmpty()) {
-    AlertManager.shared.showAlertMsg("Export", "No categories selected.")
+    AlertManager.shared.showAlertMsg(generalGetString(MR.strings.sk_x_export), generalGetString(MR.strings.sk_x_no_categories))
     return
   }
   if (UiEximCategory.ACCOUNTS in cats && appPrefs.initialRandomDBPassphrase.get()) {
     // same rule as upstream's database export: with the initial random passphrase the
     // archive couldn't be opened anywhere else
     AlertManager.shared.showAlertMsg(
-      "Export",
-      "Accounts can't be exported while the database uses the initial random passphrase. Set a passphrase in Database passphrase & export, or untick Accounts."
+      generalGetString(MR.strings.sk_x_export),
+      generalGetString(MR.strings.sk_x_random_passphrase)
     )
     return
   }
   val dirUri = appPrefs.uiExportDirectory.get()
   if (dirUri == null) {
-    // no folder set → save-as picker; the write happens in runUiExportToUri
+    // no directory set → save-as picker; the write happens in runUiExportToUri
     withLongRunningApi { saveAsLauncher.launch(uiExportFileName()) }
     return
   }
   val name = uiExportFileName()
   startUiExport(state, sel, name) {
-    uiExportDirCreateFile(dirUri, name) ?: error("could not create a file in the export directory")
+    uiExportDirCreateFile(dirUri, name) ?: error(generalGetString(MR.strings.sk_x_err_create_file))
   }
 }
 
 private fun runUiExportToUri(uri: URI, state: UiEximState) {
-  startUiExport(state, state.selection(), getFileName(uri) ?: "export file") { uri.outputStream() }
+  startUiExport(state, state.selection(), getFileName(uri) ?: generalGetString(MR.strings.sk_x_export_file_fallback)) { uri.outputStream() }
 }
 
 /** With Accounts selected the chat is stopped for the archive export and restarted after. */
@@ -783,11 +811,11 @@ private suspend fun performUiExport(state: UiEximState, sel: UiEximSelection, do
     val accountsErrors = outcome.accountsErrors
     val warn =
       if (accountsErrors == 0) ""
-      else "\n\n$accountsErrors file error${if (accountsErrors == 1) "" else "s"} in the accounts archive — exported without those files."
-    showUiEximDoneDialog("✓ Export", "Exported:\n\n$doneName$warn", listOf("OK" to ::closeUiEximChain))
+      else "\n\n" + generalGetString(MR.strings.sk_x_accounts_errors_warn).format(accountsErrors)
+    showUiEximDoneDialog(generalGetString(MR.strings.sk_x_export_done_title), generalGetString(MR.strings.sk_x_export_done_text).format(doneName) + warn, listOf(generalGetString(MR.strings.ok) to ::closeUiEximChain))
   }.onFailure { e ->
     Log.e(TAG, "UI export failed: ${e.stackTraceToString()}")
-    AlertManager.shared.showAlertMsg("Export failed", e.message ?: e.toString())
+    AlertManager.shared.showAlertMsg(generalGetString(MR.strings.sk_x_export_failed), e.message ?: e.toString())
   }
 }
 
@@ -796,20 +824,24 @@ private fun runUiImport(uri: URI, state: UiEximState) {
   withLongRunningApi {
     val data = try {
       withContext(Dispatchers.IO) {
-        readUiImportZip({ uri.inputStream() ?: error("no input stream") }, UiEximCategory.ACCOUNTS in sel.cats)
+        readUiImportZip(
+          { uri.inputStream() ?: error(generalGetString(MR.strings.sk_x_err_open_file)) },
+          UiEximCategory.ACCOUNTS in sel.cats,
+          generalGetString(MR.strings.sk_x_err_not_ours),
+        )
       }
     } catch (e: Throwable) {
       Log.e(TAG, "UI import failed: ${e.stackTraceToString()}")
-      AlertManager.shared.showAlertMsg("Import failed", e.message ?: e.toString())
+      AlertManager.shared.showAlertMsg(generalGetString(MR.strings.sk_x_import_failed), e.message ?: e.toString())
       return@withLongRunningApi
     }
     val accountsTmp = data.accountsTmp
     if (accountsTmp != null) {
       // replacing the chat database is destructive — confirm, then run with the chat stopped
       AlertManager.shared.showAlertDialog(
-        title = "Replace accounts?",
-        text = "The archive contains an accounts backup — the full chat database. Importing it DELETES the current database (all profiles, contacts and messages) and replaces it with the archived one.",
-        confirmText = "Replace",
+        title = generalGetString(MR.strings.sk_x_replace_title),
+        text = generalGetString(MR.strings.sk_x_replace_text),
+        confirmText = generalGetString(MR.strings.sk_x_replace_confirm),
         onConfirm = {
           stopChatRunBlockStartChat(
             chatModel.chatRunning.value == false,
@@ -835,9 +867,9 @@ private suspend fun applyUiImport(data: UiImportData, sel: UiEximSelection, stat
   val res = runCatching {
     val lines = ArrayList<String>()
     val accountsTmp = data.accountsTmp
-    if (accountsTmp != null) lines.add(importAccountsArchive(accountsTmp))
-    withContext(Dispatchers.IO) { lines.addAll(applyUiPrefEntries(data.entries, sel)) }
-    if (lines.isEmpty()) error("the file contains none of the selected categories")
+    if (accountsTmp != null) lines.add(importAccountsArchive(accountsTmp, localized = true))
+    withContext(Dispatchers.IO) { lines.addAll(applyUiPrefEntries(data.entries, sel, localized = true)) }
+    if (lines.isEmpty()) error(generalGetString(MR.strings.sk_x_err_none_in_file))
     lines.joinToString("\n")
   }
   state.busy.value = false
@@ -845,15 +877,15 @@ private suspend fun applyUiImport(data: UiImportData, sel: UiEximSelection, stat
     // apply what can be applied live; the restart offer covers the rest (fonts, accounts)
     ThemeManager.applyTheme(appPrefs.currentTheme.get()!!)
     showUiEximDoneDialog(
-      "✓ Import — 100% success",
-      "Restored:\n\n$summary\n\nRestart to apply everything.",
+      generalGetString(MR.strings.sk_x_import_done_title),
+      generalGetString(MR.strings.sk_x_import_done_text).format(summary),
       listOf(
-        "Later" to ::closeUiEximChain,
-        "Restart now" to { restartChatOrApp() }
+        generalGetString(MR.strings.sk_x_later) to ::closeUiEximChain,
+        generalGetString(MR.strings.sk_x_restart_now) to { restartChatOrApp() }
       )
     )
   }.onFailure { e ->
     Log.e(TAG, "UI import failed: ${e.stackTraceToString()}")
-    AlertManager.shared.showAlertMsg("Import failed", e.message ?: e.toString())
+    AlertManager.shared.showAlertMsg(generalGetString(MR.strings.sk_x_import_failed), e.message ?: e.toString())
   }
 }

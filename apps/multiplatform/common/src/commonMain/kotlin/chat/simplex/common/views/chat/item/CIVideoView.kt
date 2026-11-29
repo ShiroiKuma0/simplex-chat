@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CornerSize
@@ -12,7 +13,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.*
 import androidx.compose.ui.platform.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.unit.*
 import chat.simplex.res.*
@@ -323,7 +324,7 @@ expect fun PlayerView(player: VideoPlayer, modifier: Modifier, onClick: () -> Un
 private fun BoxScope.PlayButton(error: Boolean = false, sizeMultiplier: Float = 1f, onLongClick: () -> Unit, onClick: () -> Unit) {
   Surface(
     Modifier.align(if (sizeMultiplier != 1f) Alignment.TopStart else Alignment.Center),
-    color = Color.Black.copy(alpha = 0.25f),
+    color = SkScrim.copy(alpha = 0.25f),
     shape = RoundedCornerShape(percent = 50),
     contentColor = LocalContentColor.current
   ) {
@@ -338,7 +339,7 @@ private fun BoxScope.PlayButton(error: Boolean = false, sizeMultiplier: Float = 
         painterResource(MR.images.ic_play_arrow_filled),
         contentDescription = null,
         Modifier.size(if (sizeMultiplier != 1f) 24.sp.toDp() * sizeMultiplier * 1.6f else 24.sp.toDp()),
-        tint = if (error) WarningOrange else Color.White
+        tint = if (error) WarningOrange else SkOnMedia
       )
     }
   }
@@ -348,7 +349,7 @@ private fun BoxScope.PlayButton(error: Boolean = false, sizeMultiplier: Float = 
 fun BoxScope.VideoDecryptionProgress(sizeMultiplier: Float = 1f, onLongClick: () -> Unit) {
   Surface(
     Modifier.align(if (sizeMultiplier != 1f) Alignment.TopStart else Alignment.Center),
-    color = Color.Black.copy(alpha = 0.25f),
+    color = SkScrim.copy(alpha = 0.25f),
     shape = RoundedCornerShape(percent = 50),
     contentColor = LocalContentColor.current
   ) {
@@ -362,7 +363,7 @@ fun BoxScope.VideoDecryptionProgress(sizeMultiplier: Float = 1f, onLongClick: ()
       CircularProgressIndicator(
         Modifier
           .size(if (sizeMultiplier != 1f) 30.sp.toDp() * sizeMultiplier else 30.sp.toDp()),
-        color = Color.White,
+        color = SkOnMedia,
         strokeWidth = 2.5.sp.toDp() * sizeMultiplier
       )
     }
@@ -376,7 +377,7 @@ private fun DurationProgress(file: CIFile, playing: MutableState<Boolean>, durat
       Box(
         Modifier
           .padding(DEFAULT_PADDING_HALF)
-          .background(Color.Black.copy(alpha = 0.35f), RoundedCornerShape(percent = 50))
+          .background(SkScrim.copy(alpha = 0.35f), RoundedCornerShape(percent = 50))
           .padding(vertical = 2.dp, horizontal = 4.dp)
       ) {
         val time = if (progress.value > 0) progress.value else duration.value
@@ -386,12 +387,12 @@ private fun DurationProgress(file: CIFile, playing: MutableState<Boolean>, durat
           timeStr,
           Modifier.widthIn(min = with(LocalDensity.current) { width.sp.toDp() }).padding(horizontal = 4.dp),
           fontSize = 13.sp,
-          color = Color.White
+          color = SkOnMedia
         )
         /*if (!soundEnabled.value) {
         Icon(painterResource(MR.images.ic_volume_off_filled), null,
           Modifier.padding(start = 5.dp).size(10.dp),
-          tint = Color.White
+          tint = SkOnMedia
         )
       }*/
       }
@@ -399,14 +400,14 @@ private fun DurationProgress(file: CIFile, playing: MutableState<Boolean>, durat
         Box(
           Modifier
             .padding(top = DEFAULT_PADDING_HALF)
-            .background(Color.Black.copy(alpha = 0.35f), RoundedCornerShape(percent = 50))
+            .background(SkScrim.copy(alpha = 0.35f), RoundedCornerShape(percent = 50))
             .padding(vertical = 2.dp, horizontal = 4.dp)
         ) {
           Text(
             formatBytes(file.fileSize),
             Modifier.padding(horizontal = 4.dp),
             fontSize = 13.sp,
-            color = Color.White
+            color = SkOnMedia
           )
         }
       }
@@ -465,7 +466,7 @@ expect fun LocalWindowHeight(): Dp
 private fun progressIndicator() {
   CircularProgressIndicator(
     Modifier.size(16.dp),
-    color = Color.White,
+    color = SkOnMedia,
     strokeWidth = 2.dp
   )
 }
@@ -478,7 +479,7 @@ private fun fileIcon(icon: Painter, stringId: StringResource, onClick: (() -> Un
     icon,
     stringResource(stringId),
     modifier,
-    tint = Color.White
+    tint = SkOnMedia
   )
 }
 
@@ -486,7 +487,7 @@ private fun fileIcon(icon: Painter, stringId: StringResource, onClick: (() -> Un
 private fun progressCircle(progress: Long, total: Long) {
   val angle = 360f * (progress.toDouble() / total.toDouble()).toFloat()
   val strokeWidth = with(LocalDensity.current) { 2.dp.toPx() }
-  val strokeColor = Color.White
+  val strokeColor = SkOnMedia
   Surface(
     Modifier.drawRingModifier(angle, strokeColor, strokeWidth),
     color = Color.Transparent,

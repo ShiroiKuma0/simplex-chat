@@ -8,9 +8,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import chat.simplex.common.ui.theme.SkRole
+import chat.simplex.common.ui.theme.skRole
 
 @Composable
 fun DefaultDropdownMenu(
@@ -18,8 +19,6 @@ fun DefaultDropdownMenu(
   modifier: Modifier = Modifier,
   offset: DpOffset = DpOffset(0.dp, 0.dp),
   onClosed: State<() -> Unit> = remember { mutableStateOf({}) },
-  // downstream (shiroikuma): a menu of pills hugs them instead of spanning 250 dp
-  minWidth: Dp = 250.dp,
   dropdownMenuItems: (@Composable () -> Unit)?
 ) {
   // downstream (shiroikuma): the popup is clipped to `medium`, so a border in the same shape on
@@ -32,10 +31,10 @@ fun DefaultDropdownMenu(
     DropdownMenu(
       expanded = showMenu.value,
       onDismissRequest = { showMenu.value = false },
+      // downstream (shiroikuma): no 250 dp minimum width — the menu hugs its pill items
       modifier = modifier
-        .widthIn(min = minWidth)
-        .border(2.dp, MaterialTheme.colors.primary, shape)
-        .background(MaterialTheme.colors.surface)
+        .border(2.dp, skRole(SkRole.MENU_FRAME), shape)
+        .background(skRole(SkRole.MENU_GROUND))
         .padding(vertical = 4.dp),
       offset = offset,
     ) {
@@ -62,8 +61,8 @@ fun ExposedDropdownMenuBoxScope.DefaultExposedDropdownMenu(
     ExposedDropdownMenu(
       modifier = Modifier
         .widthIn(min = 200.dp)
-        .border(2.dp, MaterialTheme.colors.primary, shape)   // downstream (shiroikuma), see above
-        .background(MaterialTheme.colors.surface)
+        .border(2.dp, skRole(SkRole.MENU_FRAME), shape)   // downstream (shiroikuma), see above
+        .background(skRole(SkRole.MENU_GROUND))
         .then(modifier),
       expanded = expanded.value,
       onDismissRequest = {
