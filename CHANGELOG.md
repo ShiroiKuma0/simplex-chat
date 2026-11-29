@@ -7,6 +7,43 @@ SimpleX Chat release history unchanged below.
 
 # 白い熊 SimpleX — fork releases
 
+## 白い熊 SimpleX 7.1.5+002 — 2026-11-29
+
+Built on upstream **v7.1.5** (from v7.1.0-beta.9: the 7.1 final and its five point releases, among them the core loading on Android 8 and the security-audit note in “What's new”). The intermediate builds 7.1.4+001 and 7.1.5+001 were never released.
+
+**The black-yellow look, applied in full**
+- **Every colour is a settable role of its own.** About 75 roles — a button's frame, label and ground; a dialog's ground, frame, title and text; a switch's outline and dot, on and off; a menu's ground, frame, row frame, label, divider and each icon colour; selection marks; section cards; the page's own parts — each shown as a swatch row in the section of the item it colours, with ↺ to put it back. A role follows the four foundation colours until it is set apart.
+- **SimpleX's own screens follow too.** Every entry of the app's colour scheme, its named colours (SimpleX blue and green, the warning orange and yellow, indigo), the red of errors and deleting, the connected-status dot, text over pictures and video, scrims and the notification accent are roles in a “Screens” section. The connected-status dot is heavy green by default instead of pure green.
+- **Every button is an outlined pill, never filled:** the main action of a block has a 3 dp frame and a bold label, every other action 1.25 dp; one that deletes lends its red to frame and label. Bare-text buttons are gone, dialog buttons included. Floating buttons are outlined rings.
+- **Every switch is the outlined switch:** an outlined track with a solid dot, right and accent when on, left and an opaque darker yellow when off.
+- **Every menu row is a full-width pill** with its icon inside at the left, coloured by what the row does (call and connect green, message blue, a person light blue, copy and share orange, block rose, delete red), a › where the row opens something, and a clear 1 dp divider between groups. This covers all 34 pop-up and long-press menus.
+- **Dialogs** have their own ground, frame, title and text colours; the rows of a button-list dialog are full-width pills.
+- **List rows:** the icon of every row that can be pressed is coloured by what the row does.
+- Check boxes and radio buttons stay selection marks, in roles of their own.
+- The window is black before the app draws (it was dark grey).
+
+**The 白い熊 Simplex UI page, rebuilt**
+- **A chip index on top:** one small chip per section, each with its section's icon. A tap unfolds the section and scrolls to it; a long press drags the chip, the chips reorder live under the finger and the sections follow.
+- **Every section folds** and starts folded; order and fold state are remembered and travel in the export.
+- **Section icons in seven colours, each with one meaning** — the base, controls, words, the frame, reaching out, warning, a brief flash — the same icon and colour on heading and chip. The seven are settable.
+- Rows are only as tall as their content, every row has an icon sized by its label, explanations are in dim gold behind a thin left rule, and action rows are pills that hug their label.
+- **Maintenance:** “Reset section order” and “Reset all colours”.
+
+**App language — the first section**
+- A “Language: …” pill opens a picker: 日本語 and English as two pills that never scroll, and under them one framed box that scrolls, with “System default” first and the rest by their own names — each with its flag, its country and its tag.
+- **The list is short:** Japanese, English, and only the languages in which SimpleX is translated to four fifths or more — Arabic, Catalan, Czech, German, Spanish, Persian, French, Hungarian, Indonesian, Italian, Latvian, Dutch, Polish, Portuguese (Portugal), Romanian, Russian, Turkish, Ukrainian, Vietnamese, Chinese simplified and traditional. The dropdown on the Appearance screen offers the same list. A language chosen earlier that is no longer listed stays in force.
+
+**Japanese — complete**
+- Every string of the fork is translated: the UI page, the role names, Diagnostics, the Export / Import panel and the notifications.
+- The 353 SimpleX strings that upstream's Japanese translation lacked are translated as well, so no screen shows English between Japanese lines.
+
+**Packaging**
+- The APK also carries the Portuguese (Portugal), traditional Chinese and Latvian translations that upstream ships in its sources but leaves out of the package.
+- Two scripts keep the fork in step after a rebase: `scripts/shiroikuma/apply_imports.py` points upstream's screens at the fork's buttons, icons and colour roles by their import lines, and `scripts/shiroikuma/check_ja.py` compares the string key sets.
+
+**Not themed**
+- Toasts are drawn by the system. The call screen's off-white over video and the QR code keep fixed colours.
+
 ## 白い熊 SimpleX 7.1-beta.9+008 — 2026-11-13
 
 Built on upstream **v7.1.0-beta.9**.

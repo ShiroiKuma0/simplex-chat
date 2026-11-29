@@ -10,7 +10,7 @@ A fork of [SimpleX Chat](https://github.com/simplex-chat/simplex-chat) with **ma
 
 Installs **side-by-side** with official SimpleX Chat (app id `shiroikuma.simplex`).
 
-**📥 Latest release: [`7.1-beta.9+008`](https://github.com/ShiroiKuma0/simplex-chat/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/simplex-chat/releases)
+**📥 Latest release: [`7.1.5+002`](https://github.com/ShiroiKuma0/simplex-chat/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/simplex-chat/releases)
 
 </div>
 
@@ -25,6 +25,18 @@ Stock SimpleX for Android has a Compose snapshot race in its message field: when
 ## 🎨 The 白い熊 Simplex UI page
 
 One settings page (first item in Settings; also on long-press of the cog, your avatar, the chat menu, or the new-chat button) that makes the whole app yours: global background/text/accent/secondary colors applied after theme resolution, an external font (`.ttf`/`.otf`) replacing Inter app-wide with a size slider, chat-list name color and avatar roundness, per-direction bubble background/text/border colors with border width, corner roundness, tail toggle and sender-row sizing, date-header styling, call-icon scale — every control with a live preview, colors picked in an RGBA slider editor with one-tap recent-color presets. Styled kxkb-fashion: bold yellow headings underlined exactly as wide as their text, sections split by hairline rules.
+
+---
+
+## 🟡 Black and yellow, item by item
+
+Nothing in the app is filled and nothing is pinned. **Every button is an outlined pill** — a thick frame and bold label for the main action, a thin one for the rest, red for what deletes. **Every switch** is an outlined track with a solid dot. **Every menu row** is a full-width pill whose icon is coloured by what the row does: green calls, blue writes, orange shares, rose blocks, red deletes. And **every colour is a role of its own** — about 75 of them, from a dialog's frame to the dot of a switch that is off, plus every colour SimpleX's own screens read — each a swatch row in the section of the item it colours, with a reset beside it. The page itself is a folding accordion under a draggable index of chips, each section marked by an icon in one of seven colours that say what kind of thing it holds.
+
+---
+
+## 🌐 App language, and Japanese throughout
+
+The first section of the UI page picks the app's language: 日本語 and English pinned on top, then only the languages SimpleX is really translated into, each with its flag — not a wall of forty half-finished ones. The fork carries a **complete Japanese translation**: all of its own screens, and the 353 strings upstream's Japanese had left in English.
 
 ---
 
