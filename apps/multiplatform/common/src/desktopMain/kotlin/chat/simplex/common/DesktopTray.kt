@@ -1,5 +1,6 @@
 package chat.simplex.common
 
+import chat.simplex.common.ui.theme.SkRed
 import SectionItemView
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -18,7 +19,7 @@ import chat.simplex.common.ui.theme.isInDarkTheme
 import chat.simplex.common.views.helpers.AlertManager
 import chat.simplex.common.views.helpers.generalGetString
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import java.awt.AWTException
 import java.awt.SystemTray
@@ -100,7 +101,7 @@ fun ApplicationScope.requestCloseBehavior() {
             stringResource(MR.strings.close_behavior_dialog_close),
             Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
-            color = Color.Red
+            color = SkRed
           )
         }
         SectionItemView({

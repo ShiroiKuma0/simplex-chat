@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionItemViewSpaceBetween
 import androidx.compose.runtime.Composable
@@ -12,7 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily

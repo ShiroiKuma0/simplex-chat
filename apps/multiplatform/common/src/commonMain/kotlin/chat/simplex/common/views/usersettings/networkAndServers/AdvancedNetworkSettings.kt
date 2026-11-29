@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings.networkAndServers
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionDividerSpaced
 import SectionItemView
@@ -16,7 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp

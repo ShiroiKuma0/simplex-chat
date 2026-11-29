@@ -1,5 +1,7 @@
 package chat.simplex.common.views.database
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
 import SectionBottomSpacer
 import SectionSpacer
 import SectionView
@@ -24,7 +26,7 @@ import chat.simplex.common.views.usersettings.AppVersionText
 import chat.simplex.common.views.usersettings.SettingsActionItem
 import chat.simplex.res.*
 import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.*
 import kotlinx.datetime.Clock
@@ -128,7 +130,7 @@ fun DatabaseErrorView(
               painterResource(MR.images.ic_warning_filled),
               contentDescription = null,
               Modifier.size(40.dp).align(Alignment.CenterHorizontally),
-              tint = Color.Red
+              tint = SkRed
             )
             Spacer(Modifier.height(12.dp))
             Text(generalGetString(MR.strings.database_downgrade_warning), fontWeight = FontWeight.Bold)

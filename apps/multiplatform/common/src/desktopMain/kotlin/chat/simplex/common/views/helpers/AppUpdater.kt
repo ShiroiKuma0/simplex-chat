@@ -1,5 +1,6 @@
 package chat.simplex.common.views.helpers
 
+import chat.simplex.common.ui.theme.SkRed
 import SectionItemView
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -367,7 +368,7 @@ private suspend fun downloadAsset(asset: GitHubAsset) {
                     AlertManager.shared.hideAlert()
                     newFile.delete()
                   }) {
-                    Text(generalGetString(MR.strings.cancel_verb), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+                    Text(generalGetString(MR.strings.cancel_verb), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
                   }
                 }
               }

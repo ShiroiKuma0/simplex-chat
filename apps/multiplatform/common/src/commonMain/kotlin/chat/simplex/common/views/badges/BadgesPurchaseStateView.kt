@@ -1,5 +1,7 @@
 package chat.simplex.common.views.badges
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.theme.SkRed
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -11,7 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import chat.simplex.common.model.BadgeIssueFailure
 import chat.simplex.common.platform.ColumnWithScrollBar
@@ -46,7 +48,7 @@ fun BadgesPurchaseStateView(title: StringResource, message: StringResource?, fai
 
     if (failure != null) {
       Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Icon(painterResource(MR.images.ic_warning), contentDescription = null, tint = Color.Red)
+        Icon(painterResource(MR.images.ic_warning), contentDescription = null, tint = SkRed)
         Text(
           failure.purchaseText,
           style = MaterialTheme.typography.body1,

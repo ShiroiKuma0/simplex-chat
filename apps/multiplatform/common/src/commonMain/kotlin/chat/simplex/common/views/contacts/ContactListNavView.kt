@@ -1,8 +1,9 @@
 package chat.simplex.common.views.contacts
 
+import chat.simplex.common.ui.theme.SkRed
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
@@ -148,6 +149,6 @@ fun DeleteContactAction(chat: Chat, chatModel: ChatModel, showMenu: MutableState
             deleteContactDialog(chat, chatModel)
             showMenu.value = false
         },
-        color = Color.Red
+        color = SkRed
     )
 }

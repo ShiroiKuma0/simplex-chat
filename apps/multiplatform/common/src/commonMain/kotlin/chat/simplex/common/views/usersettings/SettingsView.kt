@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import itemHPadding
 import SectionItemView
@@ -18,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.*
 import chat.simplex.common.model.*
 import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.common.platform.*
+import chat.simplex.common.ui.sk.skIconColor
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.badges.BadgesView
 import chat.simplex.common.views.badges.currentShownBadge
@@ -186,7 +188,7 @@ expect fun AppShutdownItem()
         Icon(
           painterResource(MR.images.ic_report_filled),
           contentDescription = stringResource(MR.strings.chat_is_stopped),
-          tint = Color.Red,
+          tint = SkRed,
           modifier = Modifier.padding(end = 6.dp)
         )
       }
@@ -355,7 +357,8 @@ fun AppVersionItem(showVersion: () -> Unit, versionInfo: Pair<String, Int?> = ap
 @Composable
 fun SettingsActionItem(icon: Painter, text: String, click: (() -> Unit)? = null, textColor: Color = Color.Unspecified, iconColor: Color = MaterialTheme.colors.secondary, disabled: Boolean = false, extraPadding: Boolean = false) {
   SectionItemView(click, disabled = disabled, extraPadding = extraPadding) {
-    Icon(icon, text, tint = if (disabled) MaterialTheme.colors.secondary else iconColor)
+    // downstream (shiroikuma): an icon the caller gave no colour of its own is coloured by what the row does
+    Icon(icon, text, tint = if (disabled) skRole(SkRole.ROW_ICON_DISABLED) else if (iconColor == MaterialTheme.colors.secondary) skIconColor(icon) else iconColor)
     TextIconSpaced(extraPadding)
     Text(text, color = if (disabled) MaterialTheme.colors.secondary else textColor)
   }
@@ -373,7 +376,7 @@ fun SettingsActionItemWithContent(icon: Painter?, text: String? = null, click: (
     disabled = disabled
   ) {
     if (icon != null) {
-      Icon(icon, text, Modifier, tint = if (disabled) MaterialTheme.colors.secondary else iconColor)
+      Icon(icon, text, Modifier, tint = if (disabled) skRole(SkRole.ROW_ICON_DISABLED) else if (iconColor == MaterialTheme.colors.secondary) skIconColor(icon) else iconColor)
       TextIconSpaced(extraPadding)
     }
     if (text != null) {

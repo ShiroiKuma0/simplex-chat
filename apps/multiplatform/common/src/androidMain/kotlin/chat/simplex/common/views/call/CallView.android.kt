@@ -1,5 +1,6 @@
 package chat.simplex.common.views.call
 
+import chat.simplex.common.ui.sk.Icon
 import SectionSpacer
 import SectionView
 import android.Manifest
@@ -49,7 +50,7 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
 import com.google.accompanist.permissions.*
 import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
@@ -411,7 +412,7 @@ private fun ActiveCallOverlayLayout(
         Row(horizontalArrangement = Arrangement.spacedBy(padding), verticalAlignment = Alignment.CenterVertically) {
           ToggleMicButton(call, enabled, toggleAudio, size = size)
           SelectSoundDevice(size = size)
-          ControlButton(painterResource(MR.images.ic_call_end_filled), MR.strings.icon_descr_hang_up, enabled = enabled, dismiss, background = Color.Red, size = size, iconPaddingPercent = 0.166f)
+          ControlButton(painterResource(MR.images.ic_call_end_filled), MR.strings.icon_descr_hang_up, enabled = enabled, dismiss, background = SkRed, size = size, iconPaddingPercent = 0.166f)
           if (call.localMediaSources.camera) {
             ControlButton(painterResource(MR.images.ic_flip_camera_android_filled), MR.strings.icon_descr_flip_camera, enabled, flipCamera, size = size)
             ControlButton(painterResource(MR.images.ic_videocam_filled), MR.strings.icon_descr_video_off, enabled, toggleVideo, size = size)
@@ -471,7 +472,7 @@ private fun ToggleSoundButton(enabled: Boolean, speaker: Boolean, muted: Boolean
 }
 
 @Composable
-fun controlButtonsBackground(): Color = if (chatModel.activeCall.value?.peerMediaSources?.hasVideo == true) Color.Black.copy(0.2f) else Color.White.copy(0.2f)
+fun controlButtonsBackground(): Color = if (chatModel.activeCall.value?.peerMediaSources?.hasVideo == true) SkScrim.copy(0.2f) else SkOnMedia.copy(0.2f)
 
 @Composable
 fun AudioCallInfoView(call: Call) {
@@ -614,7 +615,7 @@ fun CallPermissionsView(pipActive: Boolean, hasVideo: Boolean, cancel: () -> Uni
       }
     }
   } else {
-    ModalView(background = Color.Black, showAppBar = false, close = {}) {
+    ModalView(background = SkScrim, showAppBar = false, close = {}) {
       Column {
         Spacer(Modifier.height(AppBarHeight * fontSizeSqrtMultiplier))
         AppBarTitle(stringResource(MR.strings.permissions_required))

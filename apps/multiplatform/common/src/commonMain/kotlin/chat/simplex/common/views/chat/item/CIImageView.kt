@@ -1,5 +1,7 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.theme.SkOnMedia
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.HoverInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -21,7 +23,7 @@ import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -52,7 +54,7 @@ fun CIImageView(
   fun progressIndicator() {
     CircularProgressIndicator(
       Modifier.size(16.dp),
-      color = Color.White,
+      color = SkOnMedia,
       strokeWidth = 2.dp
     )
   }
@@ -63,7 +65,7 @@ fun CIImageView(
       icon,
       stringResource(stringId),
       Modifier.fillMaxSize(),
-      tint = Color.White
+      tint = SkOnMedia
     )
   }
 

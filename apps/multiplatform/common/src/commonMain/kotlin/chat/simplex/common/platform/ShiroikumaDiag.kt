@@ -3,6 +3,9 @@ package chat.simplex.common.platform
 import chat.simplex.common.BuildConfigCommon
 import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.common.model.SharedPreference
+import chat.simplex.common.views.helpers.generalGetString
+import chat.simplex.res.*
+import dev.icerock.moko.resources.StringResource
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -24,28 +27,11 @@ import java.util.*
  * next line — nothing keeps writing into an unlinked inode.
  */
 object ShiroikumaDiag {
-  enum class Kind(val key: String, val title: String, val tag: String, val description: String) {
-    SERVICE(
-      "service", "Service life-cycle", "simplex-service",
-      "Process starts and how the previous process ended (Android's exit record), the background " +
-        "service being created, started, destroyed or swiped away, every restart path (boot, " +
-        "update, alarm, the 15-minute watchdog) and whether it took."
-    ),
-    DEVICE(
-      "device", "Device and power", "simplex-device",
-      "Screen on and off, Doze entering and leaving, power-save mode, and at each process start " +
-        "and watchdog run the app's standby bucket, battery-optimisation and background-restriction state."
-    ),
-    NETWORK(
-      "network", "Connectivity and relays", "simplex-network",
-      "Network changes as Android reports them (Wi-Fi, mobile, lost, validated) and what was passed " +
-        "to the chat core, plus the core's subscription status for the relay connections."
-    ),
-    MESSAGES(
-      "messages", "Messages and calls", "simplex-messages",
-      "Each message and call invitation as it arrives — chat id, when it was sent and how late it " +
-        "arrived — and whether a notification was shown or why not. No message text is written."
-    );
+  enum class Kind(val key: String, val title: StringResource, val tag: String, val description: StringResource) {
+    SERVICE("service", MR.strings.sk_diag_service, "simplex-service", MR.strings.sk_diag_service_desc),
+    DEVICE("device", MR.strings.sk_diag_device, "simplex-device", MR.strings.sk_diag_device_desc),
+    NETWORK("network", MR.strings.sk_diag_network, "simplex-network", MR.strings.sk_diag_network_desc),
+    MESSAGES("messages", MR.strings.sk_diag_messages, "simplex-messages", MR.strings.sk_diag_messages_desc);
 
     val pref: SharedPreference<Boolean>
       get() = when (this) {
@@ -123,7 +109,7 @@ object ShiroikumaDiag {
 
   fun updateNotification() {
     try {
-      diagUpdateNotification(Kind.values().filter { isOn(it) }.map { it.title })
+      diagUpdateNotification(Kind.values().filter { isOn(it) }.map { generalGetString(it.title) })
     } catch (_: Throwable) {
     }
   }

@@ -1,3 +1,4 @@
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -14,7 +15,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -209,6 +210,25 @@ fun SectionItemView(
     PaddingValues(horizontal = itemHPadding, vertical = DEFAULT_MIN_SECTION_ITEM_PADDING_VERTICAL),
   content: (@Composable RowScope.() -> Unit)
 ) {
+  // downstream (shiroikuma): inside a button-list dialog (AlertManager) every row that can be
+  // pressed is an action, so it is drawn as the theme's regular pill, as wide as the dialog.
+  if (LocalSkDialogActions.current && click != null) {
+    val shape = RoundedCornerShape(50)
+    val frame = skRole(SkRole.BUTTON_FRAME).let { if (disabled) it.copy(alpha = 0.38f) else it }
+    Row(
+      Modifier
+        .fillMaxWidth()
+        .padding(horizontal = DEFAULT_PADDING, vertical = 4.dp)
+        .clip(shape)
+        .border(1.25.dp, frame, shape)
+        .clickable(enabled = !disabled, onClick = click)
+        .padding(horizontal = 18.dp, vertical = 10.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      content()
+    }
+    return
+  }
   val modifier = Modifier
     .fillMaxWidth()
     .sizeIn(minHeight = minHeight)
@@ -216,9 +236,13 @@ fun SectionItemView(
     if (click == null || disabled) modifier.padding(padding) else modifier.clickable(onClick = click).padding(padding),
     verticalAlignment = Alignment.CenterVertically
   ) {
-    content()
+    // downstream (shiroikuma): the icon of a row that can be pressed is coloured by what the row does
+    CompositionLocalProvider(chat.simplex.common.ui.sk.LocalSkRowIcons provides (click != null && !disabled)) { content() }
   }
 }
+
+/** downstream (shiroikuma): true inside the button list of an alert dialog — see [SectionItemView]. */
+val LocalSkDialogActions = staticCompositionLocalOf { false }
 
 @Composable
 fun SectionItemViewWithoutMinPadding(

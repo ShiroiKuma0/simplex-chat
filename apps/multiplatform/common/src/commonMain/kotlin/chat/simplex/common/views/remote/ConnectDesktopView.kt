@@ -1,5 +1,6 @@
 package chat.simplex.common.views.remote
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionDividerSpaced
 import SectionItemView
@@ -37,7 +38,7 @@ import chat.simplex.common.views.usersettings.PreferenceToggle
 import chat.simplex.common.views.usersettings.SettingsActionItem
 import chat.simplex.res.*
 import dev.icerock.moko.resources.ImageResource
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -422,7 +423,7 @@ private fun LinkedDesktopsView(remoteCtrls: SnapshotStateList<RemoteCtrlInfo>) {
         SectionItemViewLongClickable(click = {}, longClick = { showMenu.value = true }) {
           RemoteCtrl(rc)
           DefaultDropdownMenu(showMenu) {
-            ItemAction(stringResource(MR.strings.delete_verb), painterResource(MR.images.ic_delete), color = Color.Red) {
+            ItemAction(stringResource(MR.strings.delete_verb), painterResource(MR.images.ic_delete), color = SkRed) {
               unlinkDesktop(remoteCtrls, rc)
               showMenu.value = false
             }

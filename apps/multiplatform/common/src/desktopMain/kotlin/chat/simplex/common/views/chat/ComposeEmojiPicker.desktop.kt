@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.*
@@ -25,7 +26,7 @@ import chat.simplex.common.views.helpers.KeyChangeEffect
 import chat.simplex.common.views.helpers.SearchTextField
 import chat.simplex.res.*
 import dev.icerock.moko.resources.StringResource
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.launch
 

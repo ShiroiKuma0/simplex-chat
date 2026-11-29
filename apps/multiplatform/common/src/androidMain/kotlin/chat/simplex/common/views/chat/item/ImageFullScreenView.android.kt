@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.theme.SkScrim
 import android.os.Build
 import android.view.View
 import androidx.compose.foundation.Image
@@ -56,7 +57,7 @@ actual fun FullScreenVideoView(player: VideoPlayer, modifier: Modifier, close: (
         setShowSubtitleButton(false)
         setShowVrButton(false)
         controllerAutoShow = false
-        findViewById<View>(com.google.android.exoplayer2.R.id.exo_controls_background).setBackgroundColor(Color.Black.copy(alpha = 0.3f).toArgb())
+        findViewById<View>(com.google.android.exoplayer2.R.id.exo_controls_background).setBackgroundColor(SkScrim.copy(alpha = 0.3f).toArgb())
         findViewById<View>(com.google.android.exoplayer2.R.id.exo_settings).isVisible = false
         this.player = player.player
       }

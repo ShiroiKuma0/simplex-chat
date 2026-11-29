@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionItemView
 import SectionTextFooter
@@ -155,7 +156,7 @@ fun SharedPreferenceToggleWithIcon(
 fun <T>SharedPreferenceRadioButton(text: String, prefState: MutableState<T>, preference: SharedPreference<T>, value: T) {
   Row(verticalAlignment = Alignment.CenterVertically) {
     Text(text)
-    val colors = RadioButtonDefaults.colors(selectedColor = MaterialTheme.colors.primary)
+    val colors = RadioButtonDefaults.colors(selectedColor = chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.CHECK_ON), unselectedColor = chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.CHECK_OFF)) /* downstream (shiroikuma): selection marks have roles of their own */
     RadioButton(selected = prefState.value == value, colors = colors, onClick = {
       preference.set(value)
       prefState.value = value

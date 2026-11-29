@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.foundation.*
@@ -12,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -78,7 +79,7 @@ fun UserProfileLayout(
   val descrFocusRequester = remember { FocusRequester() }
   var editingDescription by remember { mutableStateOf(false) }
     ModalBottomSheetLayout(
-      scrimColor = Color.Black.copy(alpha = 0.12F),
+      scrimColor = SkScrim.copy(alpha = 0.12F),
       sheetContent = {
         GetImageBottomSheet(
           chosenImage,

@@ -14,7 +14,7 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontWeight
@@ -162,7 +162,7 @@ fun DatabaseLayout(
       ) {
         Text(
           stringResource(if (users.size > 1) MR.strings.delete_files_and_media_for_all_users else MR.strings.delete_files_and_media_all),
-          color = if (deleteFilesDisabled) MaterialTheme.colors.secondary else Color.Red
+          color = if (deleteFilesDisabled) MaterialTheme.colors.secondary else SkRed
         )
       }
     }
@@ -267,8 +267,8 @@ fun DatabaseManagementView() {
           painterResource(MR.images.ic_download),
           stringResource(MR.strings.import_database),
           { withLongRunningApi { importArchiveLauncher.launch("application/zip") } },
-          textColor = Color.Red,
-          iconColor = Color.Red,
+          textColor = SkRed,
+          iconColor = SkRed,
           disabled = operationsDisabled
         )
         SettingsActionItem(
@@ -282,8 +282,8 @@ fun DatabaseManagementView() {
               }
             }
           },
-          textColor = Color.Red,
-          iconColor = Color.Red,
+          textColor = SkRed,
+          iconColor = SkRed,
           disabled = operationsDisabled
         )
       }
@@ -385,7 +385,7 @@ fun RunChatSetting(
   SettingsActionItemWithContent(
     icon = if (stopped) painterResource(MR.images.ic_report_filled) else painterResource(MR.images.ic_play_arrow_filled),
     text = chatRunningText,
-    iconColor = if (stopped) Color.Red else MaterialTheme.colors.primary,
+    iconColor = if (stopped) SkRed else MaterialTheme.colors.primary,
   ) {
     DefaultSwitch(
       checked = !stopped,

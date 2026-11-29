@@ -1,5 +1,7 @@
 package chat.simplex.app
 
+import chat.simplex.common.ui.theme.SkOnMedia
+import chat.simplex.common.ui.theme.SkScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -160,14 +162,14 @@ class BubbleLayoutTest {
       texts.map { textStyle ->
         val image = renderScene {
           CompositionLocalProvider(LocalBubbleLayout provides true, LocalDensity provides Density(1f, fontScale)) {
-            Row(Modifier.background(Color.White)) {
+            Row(Modifier.background(SkOnMedia)) {
               Text(
                 buildAnnotatedString { append("11"); withStyle(SpanStyle(fontSize = 12.sp)) { append("11") } },
                 Modifier.alignByBaseline().record(placed, "text"),
-                Color.Black,
+                SkScrim,
                 style = textStyle()
               )
-              Text("11", Modifier.alignByBaseline().record(placed, "time"), Color.Black, style = TextStyle(fontFamily = Inter, fontSize = 12.sp).merge(chatTextStyle(12.sp, HighOrLowlight)))
+              Text("11", Modifier.alignByBaseline().record(placed, "time"), SkScrim, style = TextStyle(fontFamily = Inter, fontSize = 12.sp).merge(chatTextStyle(12.sp, HighOrLowlight)))
             }
           }
         }

@@ -98,7 +98,7 @@ class AutomationProvider: ContentProvider() {
        "format":$FORMAT,
        "min_format_readable":$MIN_FORMAT_READABLE,
        "requires_launch_first":false,
-       "contains":[${cats.joinToString(",") { "\"${it.label}\"" }}]}
+       "contains":[${cats.joinToString(",") { "\"${it.contractLabel}\"" }}]}
     """.trimIndent().replace("\n", "")
   }
 

@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionItemView
 import SectionItemViewSpaceBetween
@@ -13,7 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontWeight
@@ -83,14 +84,14 @@ fun UserProfilesView(m: ChatModel, search: MutableState<String>, profileHidden: 
                 AlertManager.shared.hideAlert()
                 removeUser(m, user, users, true, searchTextOrPassword.value.trim())
               }) {
-                Text(stringResource(MR.strings.users_delete_with_connections), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+                Text(stringResource(MR.strings.users_delete_with_connections), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
               }
               SectionItemView({
                 AlertManager.shared.hideAlert()
                 removeUser(m, user, users, false, searchTextOrPassword.value.trim())
               }
               ) {
-                Text(stringResource(MR.strings.users_delete_data_only), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Color.Red)
+                Text(stringResource(MR.strings.users_delete_data_only), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SkRed)
               }
             }
           }
@@ -247,7 +248,7 @@ private fun UserView(
           })
         }
       }
-      ItemAction(stringResource(MR.strings.delete_verb), painterResource(MR.images.ic_delete), color = Color.Red, onClick = {
+      ItemAction(stringResource(MR.strings.delete_verb), painterResource(MR.images.ic_delete), color = SkRed, onClick = {
         removeUser(user)
         showMenu.value = false
       })
@@ -289,7 +290,7 @@ private fun ProfileActionView(action: UserProfileAction, user: User, doAction: (
     when (action) {
       UserProfileAction.DELETE -> {
         ActionHeader(MR.strings.delete_profile)
-        PasswordAndAction(MR.strings.delete_chat_profile, color = Color.Red)
+        PasswordAndAction(MR.strings.delete_chat_profile, color = SkRed)
         if (actionEnabled) {
           SectionTextFooter(stringResource(MR.strings.users_delete_all_chats_deleted))
         }

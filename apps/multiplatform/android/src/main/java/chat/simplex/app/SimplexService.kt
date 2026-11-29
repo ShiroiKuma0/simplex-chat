@@ -1,5 +1,7 @@
 package chat.simplex.app
 
+import chat.simplex.common.ui.sk.Icon
+import chat.simplex.common.ui.sk.TextButton
 import android.annotation.SuppressLint
 import android.app.*
 import android.content.*
@@ -28,7 +30,7 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.views.helpers.*
 import kotlinx.coroutines.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlin.system.exitProcess
 
@@ -185,7 +187,7 @@ class SimplexService: Service() {
 
     val builder =  NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
       .setSmallIcon(R.drawable.ntf_service_icon)
-      .setColor(0x88FFFF)
+      .setColor(chat.simplex.common.ui.theme.SkRoles.argb(chat.simplex.common.ui.theme.SkRole.NTF_ACCENT))
       .setContentTitle(title)
       .setContentText(text)
       .setContentIntent(pendingIntent)
@@ -442,7 +444,7 @@ class SimplexService: Service() {
 
       val builder =  NotificationCompat.Builder(SimplexApp.context, NOTIFICATION_CHANNEL_ID)
         .setSmallIcon(R.drawable.ntf_service_icon)
-        .setColor(0x88FFFF)
+        .setColor(chat.simplex.common.ui.theme.SkRoles.argb(chat.simplex.common.ui.theme.SkRole.NTF_ACCENT))
         .setContentTitle(title)
         .setContentText(description)
         .setContentIntent(pendingIntent)
@@ -543,7 +545,7 @@ class SimplexService: Service() {
           TextButton(onClick = AlertManager.shared::hideAlert) { Text(stringResource(MR.strings.ok)) }
         },
         shape = alertDialogShape,
-        modifier = Modifier.alertDialogBorder()
+        backgroundColor = chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.DIALOG_GROUND), modifier = Modifier.alertDialogBorder()
       )
     }
 
@@ -604,7 +606,7 @@ class SimplexService: Service() {
             TextButton(onClick = ignoreOptimization) { Text(stringResource(MR.strings.turn_off_battery_optimization_button)) }
           },
           shape = alertDialogShape,
-          modifier = Modifier.alertDialogBorder()
+          backgroundColor = chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.DIALOG_GROUND), modifier = Modifier.alertDialogBorder()
         )
       }
     }
@@ -649,7 +651,7 @@ class SimplexService: Service() {
           TextButton(onClick = unrestrict) { Text(stringResource(MR.strings.turn_off_system_restriction_button)) }
         },
         shape = alertDialogShape,
-        modifier = Modifier.alertDialogBorder()
+        backgroundColor = chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.DIALOG_GROUND), modifier = Modifier.alertDialogBorder()
       )
     }
 
@@ -678,7 +680,7 @@ class SimplexService: Service() {
           TextButton(onClick = unrestrict) { Text(stringResource(MR.strings.turn_off_system_restriction_button)) }
         },
         shape = alertDialogShape,
-        modifier = Modifier.alertDialogBorder()
+        backgroundColor = chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.DIALOG_GROUND), modifier = Modifier.alertDialogBorder()
       )
       val scope = rememberCoroutineScope()
       DisposableEffect(Unit) {
@@ -724,7 +726,7 @@ class SimplexService: Service() {
           TextButton(onClick = AlertManager.shared::hideAlert) { Text(stringResource(MR.strings.ok)) }
         },
         shape = alertDialogShape,
-        modifier = Modifier.alertDialogBorder()
+        backgroundColor = chat.simplex.common.ui.theme.skRole(chat.simplex.common.ui.theme.SkRole.DIALOG_GROUND), modifier = Modifier.alertDialogBorder()
       )
     }
 

@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.theme.SkRed
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -27,7 +28,7 @@ fun CIInvalidJSONView(json: String) {
     }
     .padding(horizontal = 10.dp, vertical = 6.dp)
   ) {
-    Text(stringResource(MR.strings.invalid_data), color = Color.Red, fontStyle = FontStyle.Italic)
+    Text(stringResource(MR.strings.invalid_data), color = SkRed, fontStyle = FontStyle.Italic)
   }
 }
 

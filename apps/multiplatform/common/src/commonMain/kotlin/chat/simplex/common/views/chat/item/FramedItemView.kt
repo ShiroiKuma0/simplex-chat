@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.item
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -12,7 +13,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.UriHandler
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontStyle
@@ -307,7 +308,7 @@ fun FramedItemView(
     Column {
     ItemWithMeta(
       meta = { CIMetaView(ci, chatTTL, metaColor, showViaProxy = showViaProxy, showTimestamp = showTimestamp) },
-      overlayMeta = if (captionlessMedia) { { Box(Modifier.padding(end = CHAT_ITEM_TEXT_PADDING)) { CIMetaView(ci, chatTTL, Color.White, showViaProxy = showViaProxy, showTimestamp = showTimestamp, lineHeightColor = messageTextColor()) } } } else null,
+      overlayMeta = if (captionlessMedia) { { Box(Modifier.padding(end = CHAT_ITEM_TEXT_PADDING)) { CIMetaView(ci, chatTTL, SkOnMedia, showViaProxy = showViaProxy, showTimestamp = showTimestamp, lineHeightColor = messageTextColor()) } } } else null,
       metaReserved = metaReserved,
       gapBelowCard = terminalReactionsGap(ci).toDp(),
       endButton = endButton
@@ -328,7 +329,7 @@ fun FramedItemView(
                     stringResource(if (ci.chatDir.sent) MR.strings.report_item_visibility_submitter else MR.strings.report_item_visibility_moderators),
                     true,
                     painterResource(MR.images.ic_flag),
-                    iconColor = Color.Red
+                    iconColor = SkRed
                   )
                 } else {
                   val text = if (ci.meta.itemDeleted is CIDeleted.Moderated && ci.meta.itemDeleted.byGroupMember.groupMemberId != (chatInfo as ChatInfo.Group?)?.groupInfo?.membership?.groupMemberId) {
@@ -439,7 +440,7 @@ fun FramedItemView(
                     CIImageView(image = mc.image, file = ci.file, provider, showMenu, false, receiveFile)
                   }
                   if (mc.text == "" && !ci.meta.isLive) {
-                    if (!terminal) metaColor = Color.White
+                    if (!terminal) metaColor = SkOnMedia
                   } else {
                     CIMarkdownText(chatsCtx, ci, chat, chatTTL, linkMode, uriHandler, showViaProxy = showViaProxy, showTimestamp = showTimestamp)
                   }
@@ -450,7 +451,7 @@ fun FramedItemView(
                     CIVideoView(image = mc.image, mc.duration, file = ci.file, provider, showMenu, smallView = false, receiveFile = receiveFile)
                   }
                   if (mc.text == "" && !ci.meta.isLive) {
-                    if (!terminal) metaColor = Color.White
+                    if (!terminal) metaColor = SkOnMedia
                   } else {
                     CIMarkdownText(chatsCtx, ci, chat, chatTTL, linkMode, uriHandler, showViaProxy = showViaProxy, showTimestamp = showTimestamp)
                   }
@@ -494,7 +495,7 @@ fun FramedItemView(
                 }
                 is MsgContent.MCReport -> {
                   val prefix = buildAnnotatedString {
-                    withStyle(SpanStyle(color = Color.Red, fontStyle = FontStyle.Italic)) {
+                    withStyle(SpanStyle(color = SkRed, fontStyle = FontStyle.Italic)) {
                       append(itemPrefixText(ci))
                     }
                   }

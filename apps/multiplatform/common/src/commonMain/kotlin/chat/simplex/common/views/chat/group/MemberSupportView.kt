@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat.group
 
+import chat.simplex.common.ui.sk.Icon
 import SectionBottomSpacer
 import SectionItemView
 import SectionItemViewLongClickable
@@ -27,7 +28,7 @@ import chat.simplex.common.views.chat.*
 import chat.simplex.common.views.chat.item.ItemAction
 import chat.simplex.common.views.chatlist.*
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.*
 
 @Composable
@@ -192,7 +193,7 @@ fun SupportChatRow(member: GroupMember, isChannel: Boolean) {
               Icon(
                 painterResource(MR.images.ic_alternate_email),
                 contentDescription = generalGetString(MR.strings.notifications),
-                tint = Color.White,
+                tint = SkOnMedia,
                 modifier = Modifier.size(9.sp.toDp())
               )
             }

@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chat
 
+import chat.simplex.common.ui.sk.Icon
 import androidx.compose.animation.core.*
 import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.foundation.*
@@ -26,7 +27,7 @@ import chat.simplex.common.model.ChatItem
 import chat.simplex.common.platform.*
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
-import dev.icerock.moko.resources.compose.painterResource
+import chat.simplex.common.ui.sk.painterResource
 import kotlinx.coroutines.*
 import java.net.URI
 
@@ -483,7 +484,7 @@ private fun SendMsgButton(
     Icon(
       icon,
       stringResource(MR.strings.icon_descr_send_message),
-      tint = Color.White,
+      tint = SkOnMedia,
       modifier = Modifier
         .size(sizeDp.value.dp)
         .padding(4.dp)
