@@ -29,7 +29,7 @@ Two skills in `.claude/skills/` carry this project's workflow. Read the relevant
 | Output APKs | `~/tmp/shiroikuma-simplex_<upstream>+<bump>_arm64-v8a.apk`, **`<bump>` zero-padded to three digits** (e.g. `shiroikuma-simplex_6.5.3+001_arm64-v8a.apk`; version `<upstream>+<bump>`, code `<upstream code>×10000+bump` — the code takes the plain integer). Padding is the global `/after-build` rule and applies here too, tags included; releases already published unpadded (up to `7.1-beta.0+3`) are never renamed. |
 | On-device deploy | `/sdcard/tmp/` (via `adb push`, install with phone file manager) |
 | Build JDK | OpenJDK 21 at `/usr/lib/jvm/java-21-openjdk-amd64` |
-| Signing keystore | `~/.android-keystores/simplex-custom.jks` (alias `simplex`; password in `~/.android-keystores/simplex-custom.pw`, passed as `--ks-pass file:$HOME/.android-keystores/simplex-custom.pw` / `--key-pass file:…`, or `-storepass:file` for keytool / jarsigner) |
+| Signing keystore | `~/.android-keystores/simplex-custom.jks` (alias `simplex`; password in `~/.android-keystores/simplex-custom.pw`, passed as `--ks-pass file:$HOME/.android-keystores/simplex-custom.pw` alone — no `--key-pass`, which would make apksigner look for the key password on a second line of the one-line file; `-storepass:file` for keytool / jarsigner) |
 | Target ABI | `arm64-v8a` only (Huawei Mate XT) |
 
 ## Preconditions
