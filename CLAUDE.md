@@ -29,7 +29,7 @@ Two skills in `.claude/skills/` carry this project's workflow. Read the relevant
 | Output APKs | `~/tmp/shiroikuma-simplex_<upstream>+<bump>_arm64-v8a.apk`, **`<bump>` zero-padded to three digits** (e.g. `shiroikuma-simplex_6.5.3+001_arm64-v8a.apk`; version `<upstream>+<bump>`, code `<upstream code>×10000+bump` — the code takes the plain integer). Padding is the global `/after-build` rule and applies here too, tags included; releases already published unpadded (up to `7.1-beta.0+3`) are never renamed. |
 | On-device deploy | `/sdcard/tmp/` (via `adb push`, install with phone file manager) |
 | Build JDK | OpenJDK 21 at `/usr/lib/jvm/java-21-openjdk-amd64` |
-| Signing keystore | `~/.android-keystores/simplex-custom.jks` (alias `simplex`, passphrase `simplex123`) |
+| Signing keystore | `~/.android-keystores/simplex-custom.jks` (alias `simplex`; password in `~/.android-keystores/simplex-custom.pw`, passed as `--ks-pass file:$HOME/.android-keystores/simplex-custom.pw` / `--key-pass file:…`, or `-storepass:file` for keytool / jarsigner) |
 | Target ABI | `arm64-v8a` only (Huawei Mate XT) |
 
 ## Preconditions
@@ -37,6 +37,7 @@ Two skills in `.claude/skills/` carry this project's workflow. Read the relevant
 The repo doesn't ship secrets or installable tooling — these live on the user's machine and must be in place before building:
 
 - Signing keystore at the path above (NEVER commit it).
+- **The signing password is never written into a tracked file** — nor into a commit message or a reply. It lives in `~/.android-keystores/simplex-custom.pw` (mode 600, one line) and in 白い熊's private Org record `android-keystores.org`; every signing command reads it from the `.pw` file.
 - Android SDK with platform-35 + build-tools-35.0.0 at `~/android-sdk`.
 - JDK 21 installed at the documented path.
 - Local clone at `~/git/shiroikuma-simplex` with the remotes configured per the skill's one-time-setup section.
