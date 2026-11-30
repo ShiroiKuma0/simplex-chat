@@ -338,7 +338,6 @@ apksigner sign \
   --ks ~/.android-keystores/simplex-custom.jks \
   --ks-key-alias simplex \
   --ks-pass file:$HOME/.android-keystores/simplex-custom.pw \
-  --key-pass file:$HOME/.android-keystores/simplex-custom.pw \
   --out /tmp/sx-signed.apk \
   /tmp/sx-aligned.apk
 apksigner verify --verbose /tmp/sx-signed.apk
