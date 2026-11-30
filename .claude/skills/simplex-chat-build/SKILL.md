@@ -26,7 +26,7 @@ After implementing **any** code change in this repo (feature, fix, rebase fixup)
 | Android `applicationId` | `shiroikuma.simplex` |
 | App display name | `白い熊 SimpleX` |
 | Kotlin/Java namespace (unchanged) | `chat.simplex.app` — do NOT rename, it's baked into thousands of `package` declarations |
-| Signing keystore | `~/.android-keystores/simplex-custom.jks` (alias `simplex`, passphrase `simplex123`) |
+| Signing keystore | `~/.android-keystores/simplex-custom.jks` (alias `simplex`; the password is read from `~/.android-keystores/simplex-custom.pw`, never written into a tracked file) |
 | APK output | `~/tmp/shiroikuma-simplex_<UPSTREAM>+<BUMP>_arm64-v8a.apk` (e.g. `shiroikuma-simplex_6.5.3+1_arm64-v8a.apk`) |
 | Build version | `versionName = <UPSTREAM>+<BUMP>`, `versionCode = <upstream code>×10000 + BUMP` — see "Versioning" |
 | On-device deploy | `/sdcard/tmp/` (via `adb push`, install with phone file manager) |
@@ -337,8 +337,8 @@ zipalign -p -f 4 "$unsigned_apk" /tmp/sx-aligned.apk
 apksigner sign \
   --ks ~/.android-keystores/simplex-custom.jks \
   --ks-key-alias simplex \
-  --ks-pass pass:simplex123 \
-  --key-pass pass:simplex123 \
+  --ks-pass file:$HOME/.android-keystores/simplex-custom.pw \
+  --key-pass file:$HOME/.android-keystores/simplex-custom.pw \
   --out /tmp/sx-signed.apk \
   /tmp/sx-aligned.apk
 apksigner verify --verbose /tmp/sx-signed.apk
