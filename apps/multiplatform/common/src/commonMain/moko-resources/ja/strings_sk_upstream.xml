@@ -353,4 +353,7 @@
     <string name="v7_1_4_security_audit">Trail of Bitsによるセキュリティ監査！</string>
     <string name="v7_1_4_security_audit_descr">連絡先にアップグレードをお願いしてください。</string>
     <string name="v7_1_4_security_audit_link">報告書はこちらで公開されています。</string>
+    <string name="simplex_name_not_registered_desc">このSimpleX名は登録されていません。simplex.domains で取得できるかご確認ください。</string>
+    <string name="open_simplex_domains">simplex.domains を開く</string>
+    <string name="register_name_how">名前を登録する方法</string>
 </resources>
