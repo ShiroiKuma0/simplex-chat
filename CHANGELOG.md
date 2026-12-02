@@ -7,6 +7,25 @@ SimpleX Chat release history unchanged below.
 
 # 白い熊 SimpleX — fork releases
 
+## 白い熊 SimpleX 7.1.6+001 — 2026-12-02
+
+Built on upstream **v7.1.6** (from v7.1.5).
+
+**From upstream 7.1.6**
+- The core loads on Android 8 again.
+- SimpleX names use “.simplex” by default.
+- A name that is not registered now offers a link to simplex.domains, where it can be looked up and registered.
+- Core 7.1.6.0 (simplexmq 7.1.1.1); the core libraries are taken from the official 7.1.6 release.
+
+**Japanese**
+- The three strings upstream added for unregistered names are translated: the “name not registered” note, “simplex.domains を開く” and “名前を登録する方法”. The Japanese translation stays complete.
+
+**Fixes & behavior**
+- No change of the fork's own against 7.1.5+003: the black-yellow look, the rebuilt UI page, “App language”, the IME fix and the automation contract carry over unchanged.
+
+**Packaging**
+- The signing key and certificate are unchanged, so this build installs over every earlier one. The keystore password is no longer written in the repository; the build reads it from a file outside it.
+
 ## 白い熊 SimpleX 7.1.5+003 — 2026-11-29
 
 Built on upstream **v7.1.5**.
