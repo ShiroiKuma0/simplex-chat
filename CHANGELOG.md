@@ -7,6 +7,21 @@ SimpleX Chat release history unchanged below.
 
 # 白い熊 SimpleX — fork releases
 
+## 白い熊 SimpleX 7.1.7+001 — 2026-12-08
+
+Built on upstream **v7.1.7** (from v7.1.6).
+
+**From upstream 7.1.7**
+- The SimpleX name screen says where names are registered, with a link to simplex.domains, and no longer shows the countdown to the sale.
+- When StrongBox fails to create the key, Android falls back to the default keystore.
+- The core hides the symbols of its bundled zstd; the core libraries are taken from the official 7.1.7 release.
+
+**Japanese**
+- The one string upstream added is translated (“名前の登録先：”). The Japanese translation stays complete.
+
+**Fixes & behavior**
+- No change of the fork's own against 7.1.6+001: the black-yellow look, the rebuilt UI page, “App language”, the IME fix and the automation contract carry over unchanged.
+
 ## 白い熊 SimpleX 7.1.6+001 — 2026-12-02
 
 Built on upstream **v7.1.6** (from v7.1.5).
