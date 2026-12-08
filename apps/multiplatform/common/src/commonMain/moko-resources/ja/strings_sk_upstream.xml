@@ -356,4 +356,5 @@
     <string name="simplex_name_not_registered_desc">このSimpleX名は登録されていません。simplex.domains で取得できるかご確認ください。</string>
     <string name="open_simplex_domains">simplex.domains を開く</string>
     <string name="register_name_how">名前を登録する方法</string>
+    <string name="names_registered_at">名前の登録先：</string>
 </resources>
