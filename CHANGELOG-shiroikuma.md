@@ -2,13 +2,20 @@
 
 The fork’s own releases, newest on top. Upstream’s history is upstream’s `CHANGELOG.md`.
 
-## Unreleased
+## 7.1.7+002 — 2026-12-08
+
+Built on upstream **v7.1.7**, as 7.1.7+001. The app itself is unchanged; this build proves the fork’s new build and numbering.
 
 ### 白い熊 SimpleX
 
 #### Packaging
-- The version code is now a plain number kept in the repository (`apps/multiplatform/shiroikuma.properties`), one higher with every build; it continues from 4030001, so every earlier build is upgraded in place.
-- The build is one tracked script, `scripts/shiroikuma/build.sh`; this changelog moved out of upstream’s `CHANGELOG.md` into its own file.
+- The version code is now a plain number kept in the repository (`apps/multiplatform/shiroikuma.properties`, version code 4030002 for this build), one higher with every build; it continues from 4030001, so every earlier build is upgraded in place. The signing key is unchanged.
+- The build is one tracked script, `scripts/shiroikuma/build.sh`: it lifts the core libraries from upstream’s official release, builds, checks the baked version, signs with the password from a file kept out of the repository, and never overwrites an earlier APK.
+- This changelog moved out of upstream’s `CHANGELOG.md` into its own file, `CHANGELOG-shiroikuma.md`; upstream’s file is upstream’s text again.
+- The GitHub repository is now `ShiroiKuma0/shiroikuma-simplex` (formerly `simplex-chat`; the old address redirects). The copies of upstream’s branches and the old `shiroikuma-v*` snapshot tags are gone from it; every release tag stays.
+
+### Upstream SimpleX Chat 7.1.7
+- Nothing new against 7.1.7+001.
 
 ## 7.1.7+001 — 2026-12-08
 

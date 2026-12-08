@@ -10,7 +10,7 @@ A fork of [SimpleX Chat](https://github.com/simplex-chat/simplex-chat) with **ma
 
 Installs **side-by-side** with official SimpleX Chat (app id `shiroikuma.simplex`).
 
-**📥 Latest release: [`7.1.7+001`](https://github.com/ShiroiKuma0/simplex-chat/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/simplex-chat/releases)
+**📥 Latest release: [`7.1.7+002`](https://github.com/ShiroiKuma0/shiroikuma-simplex/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-simplex/releases)
 
 </div>
 
@@ -108,7 +108,7 @@ The launcher icon is restyled into the fork's black/yellow scheme — the Simple
 
 ## 📦 Tracks upstream fast, ships lean
 
-The fork rebases onto every new upstream release — **betas included** — usually days after it ships; this build sits on upstream **7.1-beta.9**. APKs are `arm64-v8a` only and versioned `<upstream>+<build>`, the counter zero-padded to three digits (e.g. `7.1-beta.9+002`), with version codes that always sort above the corresponding upstream build. Since upstream split Android into `google` (Play Billing) and `foss` variants in 7.1, this is a **`foss`** build — no Play dependencies.
+The fork rebases onto every new upstream release — **betas included** — usually days after it ships; this build sits on upstream **7.1.7**. APKs are `arm64-v8a` only and versioned `<upstream>+<build>`, the counter zero-padded to three digits and starting again on every new upstream version (e.g. `7.1.7+002`); the version code is one plain number that rises with every build, so each build installs over the one before. The fork’s own history is in [`CHANGELOG-shiroikuma.md`](CHANGELOG-shiroikuma.md). Since upstream split Android into `google` (Play Billing) and `foss` variants in 7.1, this is a **`foss`** build — no Play dependencies.
 
 ---
 
@@ -119,20 +119,16 @@ A fork of [SimpleX Chat](https://github.com/simplex-chat/simplex-chat) — the f
 ## Building
 
 ```bash
-git clone git@github.com:ShiroiKuma0/simplex-chat.git
-cd simplex-chat   # branch: custom
+git clone git@github.com:ShiroiKuma0/shiroikuma-simplex.git
+cd shiroikuma-simplex   # branch: custom
 
-# Lift the Haskell core libraries from the official release APK (they are not committed):
-curl -L -o /tmp/simplex.apk \
-  "https://github.com/simplex-chat/simplex-chat/releases/download/<upstream-tag>/simplex.apk"
-unzip -o /tmp/simplex.apk "lib/arm64-v8a/*" -d /tmp/sx-libs/
-mkdir -p apps/multiplatform/common/src/commonMain/cpp/android/libs/arm64-v8a
-cp /tmp/sx-libs/lib/arm64-v8a/libsimplex.so /tmp/sx-libs/lib/arm64-v8a/libsupport.so \
-   apps/multiplatform/common/src/commonMain/cpp/android/libs/arm64-v8a/
+# keystore.properties at the repository root (never committed):
+#   storeFile=/path/to/your.jks
+#   keyAlias=<alias>
+#   storePassword=<password>
 
-# Build (JDK 21, Android SDK platform 35):
-printf 'abi_filter=arm64-v8a\ncompression.level=9\nenable_debuggable=false\n' \
-  > apps/multiplatform/local.properties
-(cd apps/multiplatform && ./gradlew :android:assembleFossRelease)
-# then zipalign + apksigner with your own keystore
+# JDK 21 at /usr/lib/jvm/java-21-openjdk-amd64, Android SDK platform 35 at ~/android-sdk.
+# Lifts the Haskell core from the official release APK, builds the foss release,
+# signs it and writes ~/tmp/shiroikuma-simplex_<version>_arm64-v8a.apk:
+scripts/shiroikuma/build.sh
 ```
