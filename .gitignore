@@ -97,3 +97,6 @@ badge_service.ini
 # Claude Code — transient session files (if Claude Code ever drops them in-tree)
 .claude/sessions/
 .claude/.cache/
+
+# signing password for scripts/shiroikuma/build.sh — never tracked
+keystore.properties
