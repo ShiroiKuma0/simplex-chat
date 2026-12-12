@@ -2,6 +2,40 @@
 
 The fork’s own releases, newest on top. Upstream’s history is upstream’s `CHANGELOG.md`.
 
+## 7.1.8+000 — 2026-12-12
+
+Built on upstream **v7.1.8** (from v7.1.7).
+
+### 白い熊 SimpleX
+
+#### Japanese
+- The string upstream added is translated (“登録を受け付けています。”), and the three it reworded follow the new wording: “SimpleX名を取得” without “(ベータ版)”, “登録は12月12日に始まります。”, and the message about a name that is registered but not added to a profile. The seven strings of the name sale countdown that upstream removed are gone from our Japanese too. The Japanese translation stays complete.
+
+#### Fixes & behavior
+- No change of the fork's own against 7.1.7+002: the black-yellow look, the UI page, the IME fix and the automation contract carry over unchanged.
+
+### Upstream SimpleX Chat 7.1.8
+- “What’s new” says when names registration opens: the SimpleX public names entry reads “Registration opens December 12.” and changes by itself to “Registration is open.” from 2026-12-12 18:00 UTC (#8525).
+- “Get SimpleX name” is no longer marked “(BETA)”; the message about an unconfirmed name is reworded; the unused strings of the name sale countdown are removed.
+- Desktop: no hang on Linux when a web font has no family (#8531) — nothing changes on Android.
+- Version 7.1.8: Android 405, desktop 179, iOS 377.
+
+Upstream’s release notes:
+
+> New in v7.1-7.1.8:
+>
+> New security audit by Trail of Bits! The report and our comments about fixes will be published soon: https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html
+>
+> Please ask your contacts to upgrade.
+>
+> Supporter badges: larger files, available for longer.
+>
+> SimpleX public names: sale starts on December 12.
+>
+> Safer channels: add moderators and sign every message.
+>
+> Flat layout and markdown: enable in Appearance settings.
+
 ## 7.1.7+002 — 2026-12-08
 
 Built on upstream **v7.1.7**, as 7.1.7+001. The app itself is unchanged; this build proves the fork’s new build and numbering.
