@@ -16,19 +16,13 @@
     <string name="simplex_name_no_valid_link">有効なリンクがありません</string>
     <string name="simplex_name_no_valid_link_desc">SimpleX名 %1$s は登録されていますが、有効なリンクがありません。</string>
     <string name="simplex_name_unconfirmed">未確認の名前</string>
-    <string name="simplex_name_unconfirmed_desc">SimpleX名 %1$s は登録されていますが、プロフィールに追加されていません。あなたが所有者であれば、アドレスまたはチャンネルのプロフィールに追加してください。</string>
+    <string name="simplex_name_unconfirmed_desc">SimpleX名 %1$s は登録されていますが、プロフィールに追加されていません。ご自身で登録した場合は、アドレスまたはチャンネルのプロフィールに追加してください。</string>
     <string name="connection_error_duplicate">すでに接続済みですか？</string>
     <string name="connection_error_duplicate_desc">このリンクではすでに接続済みのようです。そうでない場合は、エラーが発生しています (%1$s)。</string>
     <string name="error_saving_profile">プロフィールの保存エラー</string>
     <string name="save_simplex_name_question">SimpleX名を保存しますか？</string>
-    <string name="get_simplex_name_beta">SimpleX名を取得 (ベータ版)</string>
+    <string name="get_simplex_name_beta">SimpleX名を取得</string>
     <string name="channel_simplex_name">チャンネルのSimpleX名</string>
-    <string name="register_test_name">テスト用の名前を登録する方法</string>
-    <string name="simplex_name_sales">SimpleX名の販売開始まで</string>
-    <string name="until_register_simplex_domain">SimpleXドメインを登録できるようになるまで</string>
-    <string name="update_app_register_simplex_domain">SimpleXドメインを登録するには、アプリを更新してください</string>
-    <string name="countdown_hrs_min_sec">%1$02d時間 %2$02d分 %3$02d秒</string>
-    <string name="simplex_name_sales_footer">クラウドファンディングの出資者は、販売開始前に名前を予約できます：</string>
     <string name="remove_name">名前を削除</string>
     <string name="error_sharing_address">アドレスの共有エラー</string>
     <string name="icon_descr_emoji">絵文字</string>
@@ -148,7 +142,6 @@
     <string name="chat_layout_flat">フラット</string>
     <string name="chat_layout_chat_suffix">(チャット)</string>
     <string name="chat_layout_default_suffix">(既定)</string>
-    <string name="whats_new_learn_more">さらに詳しく。</string>
     <string name="v7_0_simplex_names">SimpleX公開名 (ベータ版)</string>
     <string name="v7_0_simplex_names_descr">チャンネルやビジネスのための公開名。</string>
     <string name="v7_0_channels">より良いチャンネル 📢</string>
@@ -345,7 +338,8 @@
     <string name="v7_1_supporter_badge_get">SimpleXを支援してバッジを取得しましょう。</string>
     <string name="v7_1_supporter_badge_have">すでにバッジをお持ちです！</string>
     <string name="v7_1_simplex_names">SimpleX公開名</string>
-    <string name="v7_1_simplex_names_descr">販売は12月12日に始まります。</string>
+    <string name="v7_1_simplex_names_descr">登録は12月12日に始まります。</string>
+    <string name="v7_1_simplex_names_open_descr">登録を受け付けています。</string>
     <string name="v7_1_channels">より安全なチャンネル</string>
     <string name="v7_1_channels_descr">モデレーターを追加し、すべてのメッセージに署名できます。</string>
     <string name="v7_1_flat_layout">フラット表示とマークダウン</string>
@@ -355,6 +349,5 @@
     <string name="v7_1_4_security_audit_link">報告書はこちらで公開されています。</string>
     <string name="simplex_name_not_registered_desc">このSimpleX名は登録されていません。simplex.domains で取得できるかご確認ください。</string>
     <string name="open_simplex_domains">simplex.domains を開く</string>
-    <string name="register_name_how">名前を登録する方法</string>
     <string name="names_registered_at">名前の登録先：</string>
 </resources>
